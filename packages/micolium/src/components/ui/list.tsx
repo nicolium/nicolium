@@ -202,6 +202,7 @@ const List: React.FC<IList> = ({ sections, style, colorVariant }) => {
                   accessibilityLabel={item.label}
                   accessibilityHint={item.sublabel}
                   accessibilityValue={activeLabel}
+                  disabled={item.disabled}
                   trigger={
                     <PaperList.Item
                       title={item.label}
@@ -217,6 +218,7 @@ const List: React.FC<IList> = ({ sections, style, colorVariant }) => {
                       onPress={() => {}}
                       titleNumberOfLines={0}
                       descriptionNumberOfLines={0}
+                      disabled={item.disabled}
                     />
                   }
                   items={[

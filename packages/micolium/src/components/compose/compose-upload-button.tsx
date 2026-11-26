@@ -141,6 +141,11 @@ const ComposeUploadButton: React.FC<ICompose> = ({ composeId }) => {
         />
       }
       accessibilityLabel={intl.formatMessage(messages.upload)}
+      disabled={
+        !!poll ||
+        isUploading ||
+        mediaAttachments.length >= configuration.statuses.max_media_attachments
+      }
       items={[
         {
           key: 'camera',

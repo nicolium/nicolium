@@ -90,6 +90,7 @@ type IDropdownMenu<T extends Array<unknown>> = {
   accessibilityLabel?: string;
   accessibilityHint?: string;
   accessibilityValue?: string;
+  disabled?: boolean;
 } & (
   | {
       items: Array<DropdownMenuItem>;
@@ -119,8 +120,8 @@ const DropdownMenu: <T extends Array<unknown> = []>(
     >
       <SwiftUIHost matchContents>
         <SwiftUIMenu
-          modifiers={
-            props.accessibilityLabel
+          modifiers={[
+            ...(props.accessibilityLabel
               ? [
                   accessibilityLabel(props.accessibilityLabel),
                   ...(props.accessibilityHint ? [accessibilityHint(props.accessibilityHint)] : []),
@@ -128,8 +129,9 @@ const DropdownMenu: <T extends Array<unknown> = []>(
                     ? [accessibilityValue(props.accessibilityValue)]
                     : []),
                 ]
-              : undefined
-          }
+              : []),
+            ...(props.disabled ? [disabled()] : []),
+          ]}
           label={
             <SwiftUIRNHostView matchContents>
               <View

@@ -168,6 +168,7 @@ type IDropdownMenu<T extends Array<unknown>> = {
   accessibilityLabel?: string;
   accessibilityHint?: string;
   accessibilityValue?: string;
+  disabled?: boolean;
 } & (
   | {
       items: Array<DropdownMenuItem>;
@@ -219,6 +220,7 @@ const DropdownMenu: <T extends Array<unknown> = []>(
                   accessibilityLabel: props.accessibilityLabel,
                   accessibilityHint: props.accessibilityHint,
                   accessibilityValue: { text: props.accessibilityValue },
+                  'aria-disabled': props.disabled,
                 }),
               })}
         </View>

@@ -344,6 +344,7 @@ const ReblogAction: React.FC<IStatusActions> = ({ status, fromInteractAs }) => {
           trigger={(onPress) => renderAction({}, onPress)}
           items={items}
           accessibilityLabel={intl.formatMessage(messages.reblog)}
+          disabled={!publicStatus && !status.reblogged}
         />
         {showScheduleReblog && (
           <ScheduleReblog status={status} visible setVisible={setShowScheduleReblog} />
