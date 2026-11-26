@@ -263,7 +263,7 @@ const messages = defineMessages({
   uploadAvatar: { id: 'group.upload_avatar', defaultMessage: 'Upload avatar' },
   clearAvatar: { id: 'group.upload_avatar.clear', defaultMessage: 'Clear avatar image' },
   avatarMenu: { id: 'group.upload_avatar.menu', defaultMessage: 'Avatar menu' },
-  avatarMenuHint: { id: 'group.upload_avatar.menu', defaultMessage: 'No avatar uploaded' },
+  avatarMenuHint: { id: 'group.upload_avatar.menu.hint', defaultMessage: 'No avatar uploaded' },
   changeDescription: {
     id: 'group.upload_banner.change.description',
     defaultMessage: 'Change alt text',
