@@ -40,6 +40,7 @@ const oauthTokenSchema: v.BaseSchema<any, OauthToken, v.BaseIssue<unknown>> = v.
     }
 
     return {
+      last_used: token?.last_active?.padEnd(27, 'Z'),
       ...token,
       valid_until: token?.valid_until?.padEnd(27, 'Z'),
     };
