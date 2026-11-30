@@ -71,7 +71,9 @@ const Announcement: React.FC<IAnnouncement> = ({ announcement }) => {
             </Text>
           </View>
         )}
-        {features.announcementsReactions && <AnnouncementReactions announcement={announcement} />}
+        {features.announcementsReactions && announcement.reactions_allowed !== false && (
+          <AnnouncementReactions announcement={announcement} />
+        )}
       </Card.Content>
     </Card>
   );

@@ -34,6 +34,7 @@ const announcementSchema = v.object({
   tags: filteredArray(tagSchema),
   emojis: filteredArray(customEmojiSchema),
   updated_at: v.fallback(datetimeSchema, () => new Date().toISOString()),
+  reactions_allowed: v.fallback(v.nullable(v.boolean()), null),
 });
 
 /**

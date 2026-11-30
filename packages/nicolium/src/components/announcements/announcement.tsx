@@ -61,7 +61,7 @@ const Announcement: React.FC<IAnnouncement> = ({ announcement, emojiMap }) => {
 
       <AnnouncementContent announcement={announcement} />
 
-      {features.announcementsReactions && (
+      {announcement.reactions_allowed !== false && features.announcementsReactions && (
         <ReactionsBar
           reactions={announcement.reactions}
           announcementId={announcement.id}
