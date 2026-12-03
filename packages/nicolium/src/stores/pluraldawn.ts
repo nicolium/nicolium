@@ -1,3 +1,4 @@
+import { decodeSystemFromAvatar, type PluraldawnSystem } from 'pluraldawn';
 import { create } from 'zustand';
 import { mutative } from 'zustand-mutative';
 
@@ -5,7 +6,6 @@ import { useScopeUrl } from '@/hooks/use-scope-url';
 import { queryClient } from '@/queries/client';
 import { queryKeys } from '@/queries/keys';
 import { scopedQueryKey } from '@/queries/query';
-import { decodeSystemFromAvatar, type PluraldawnSystem } from '@/utils/pluraldawn';
 
 import { backendUrl } from './auth';
 import { useSettings } from './settings';

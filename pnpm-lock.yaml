@@ -367,9 +367,6 @@ importers:
 
   packages/nicolium:
     dependencies:
-      '@cantoo/upng':
-        specifier: ^1.0.0
-        version: 1.0.0
       '@emoji-mart/data':
         specifier: ^1.2.1
         version: 1.2.1
@@ -496,9 +493,6 @@ importers:
       fasttext.wasm.js:
         specifier: ^1.0.0
         version: 1.0.0
-      fflate:
-        specifier: ^0.8.3
-        version: 0.8.3
       fuzzysort:
         specifier: ^4.0.2
         version: 4.0.2
@@ -544,6 +538,9 @@ importers:
       pl-api:
         specifier: workspace:*
         version: link:../pl-api
+      pluraldawn:
+        specifier: workspace:*
+        version: link:../pluraldawn
       punycode:
         specifier: ^2.3.1
         version: 2.3.1
@@ -838,6 +835,15 @@ importers:
       vite-plugin-dts:
         specifier: ^5.1.2
         version: 5.1.2(@microsoft/api-extractor@7.52.10(@types/node@26.6.6))(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.60.3)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(yaml@2.9.1))
+
+  packages/pluraldawn:
+    dependencies:
+      '@cantoo/upng':
+        specifier: ^1.0.0
+        version: 1.0.0
+      fflate:
+        specifier: ^0.8.3
+        version: 0.8.3
 
   packages/website:
     dependencies:

@@ -1,0 +1,21 @@
+{
+  "name": "pluraldawn",
+  "displayName": "pluraldawn",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Pluraldawn utils, adapted from Pluraldawn by Exa Skye https://exa.y2k.diy/garden/pluraldawn/",
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://codeberg.org/nicolium/nicolium"
+  },
+  "type": "module",
+  "exports": "./main.ts",
+  "scripts": {
+  },
+  "dependencies": {
+    "@cantoo/upng": "^1.0.0",
+    "fflate": "^0.8.3"
+  },
+  "devDependencies": {}
+}
