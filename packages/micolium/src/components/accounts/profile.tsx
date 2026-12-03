@@ -1,6 +1,5 @@
 import {
   Appbar,
-  Avatar,
   Chip,
   DataTable,
   Divider,
@@ -58,6 +57,7 @@ import { useUiStoreActions } from '@/stores/ui';
 import { CornerInset } from '../ui/corner-inset';
 import { HeaderBackButton } from '../ui/header-icon-button';
 
+import { Avatar } from './avatar';
 import { ProfileMedia } from './profile-media';
 import { ProfileTimeline } from './profile-timeline';
 
@@ -515,39 +515,20 @@ const Profile: React.FC<IProfile> = ({ id, ownAccount }) => {
             disabled={account.avatar_default}
             onPress={account.avatar_default ? undefined : handlePreviewAvatar}
           >
-            {account.avatar_default ? (
-              <Avatar.Text
-                size={80}
-                label={(account.display_name || account.acct).slice(0, 2)}
-                style={{
-                  outlineWidth: 4,
-                  outlineColor: colors.background,
-                }}
-                aria-hidden
-              />
-            ) : (
-              <View
-                style={{
-                  outlineWidth: 4,
-                  outlineColor: colors.background,
-                  borderRadius: 40,
-                  overflow: 'hidden',
-                }}
-              >
-                <StillImage
-                  src={account.avatar}
-                  staticSrc={account.avatar_static}
-                  accessibilityLabel={account.avatar_description}
-                  style={{
-                    height: 80,
-                    width: 80,
-                  }}
-                  contentFit='contain'
-                  recyclingKey={`avatar-${account.id}`}
-                  aria-hidden={!account.avatar_description}
-                />
-              </View>
-            )}
+            <Avatar
+              key={account?.id}
+              default={account?.avatar_default}
+              src={account?.avatar}
+              staticSrc={account?.avatar_static}
+              description={account?.avatar_description}
+              label={account?.display_name || account?.acct}
+              size={80}
+              style={{
+                outlineWidth: 4,
+                outlineColor: colors.background,
+                borderRadius: 40,
+              }}
+            />
           </Pressable>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
             {ownAccount ? (

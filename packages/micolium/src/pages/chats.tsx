@@ -1,12 +1,4 @@
-import {
-  Avatar,
-  Badge,
-  Divider,
-  Icon,
-  Text,
-  TouchableRipple,
-  useTheme,
-} from '@mkljczk/react-native-paper';
+import { Badge, Divider, Icon, Text, TouchableRipple, useTheme } from '@mkljczk/react-native-paper';
 import { useScrollToTop } from '@react-navigation/native';
 import {
   createNativeStackNavigator,
@@ -19,8 +11,8 @@ import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Avatar } from '@/components/accounts/avatar';
 import RelativeTimestamp from '@/components/relative-timestamp';
-import { StillImage } from '@/components/still-image';
 import { Emojify } from '@/components/ui/emojify';
 import { EmptyMessage } from '@/components/ui/empty-message';
 import { Header } from '@/components/ui/header';
@@ -53,27 +45,15 @@ const Chat: React.FC<IChat> = ({ chat }) => {
         }}
       >
         <View style={{ position: 'relative' }}>
-          {chat.account.avatar ? (
-            <StillImage
-              src={chat.account.avatar}
-              staticSrc={chat.account.avatar_static}
-              accessibilityLabel={chat.account.avatar_description}
-              style={{
-                height: 40,
-                width: 40,
-                borderRadius: 20,
-              }}
-              contentFit='contain'
-              recyclingKey={`avatar-${chat.account.id}`}
-              aria-hidden={!chat.account.avatar_description}
-            />
-          ) : (
-            <Avatar.Text
-              size={40}
-              label={(chat.account.display_name || chat.account.acct).slice(0, 2)}
-              aria-hidden
-            />
-          )}
+          <Avatar
+            key={chat.account.id}
+            default={chat.account.avatar_default}
+            src={chat.account.avatar}
+            staticSrc={chat.account.avatar_static}
+            description={chat.account.avatar_description}
+            label={chat.account.display_name || chat.account.acct}
+            size={40}
+          />
           {chat.unread > 0 && (
             <View
               style={{

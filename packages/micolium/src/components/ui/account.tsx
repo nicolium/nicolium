@@ -1,5 +1,4 @@
 import {
-  Avatar,
   Text,
   TouchableRipple,
   useTheme,
@@ -9,7 +8,8 @@ import React from 'react';
 import { type GestureResponderEvent, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import RelativeTimestamp from '@/components/relative-timestamp';
-import { StillImage } from '@/components/still-image';
+
+import { Avatar } from '../accounts/avatar';
 
 import { Emojify } from './emojify';
 
@@ -71,23 +71,15 @@ const UIAccount: React.FC<IUIAccount> = ({
     <>
       <View style={{ position: 'relative' }}>
         <MaybeLink onPress={onPress} fullWidthPressable={fullWidthPressable}>
-          {avatarSrc ? (
-            <StillImage
-              src={avatarSrc}
-              staticSrc={avatarStaticSrc}
-              accessibilityLabel={avatarDescription}
-              style={{
-                height: 40,
-                width: 40,
-                borderRadius: 20,
-              }}
-              contentFit='contain'
-              recyclingKey={`avatar-${id}`}
-              aria-hidden={!avatarDescription}
-            />
-          ) : (
-            <Avatar.Text size={40} label={(displayName || acct).slice(0, 2)} aria-hidden />
-          )}
+          <Avatar
+            key={id}
+            default={!avatarSrc}
+            src={avatarSrc}
+            staticSrc={avatarStaticSrc}
+            description={avatarDescription}
+            label={displayName || acct}
+            size={40}
+          />
         </MaybeLink>
         {badge && (
           <View
