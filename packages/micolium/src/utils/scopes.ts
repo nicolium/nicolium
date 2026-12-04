@@ -1,4 +1,4 @@
-import { getFeatures, HOLLO, ICESHRIMP_NET, PLEROMA, TOKI, type Instance } from 'pl-api';
+import { getFeatures, HOLLO, ICESHRIMP_NET, PLEROMA, TOKI, WORDPRESS, type Instance } from 'pl-api';
 
 /**
  * Get the OAuth scopes to use for login & signup.
@@ -21,6 +21,7 @@ const getInstanceScopes = (instance: Instance, admin: boolean = true) => {
     switch (v.software) {
       case HOLLO:
       case ICESHRIMP_NET:
+      case WORDPRESS:
         break;
       case PLEROMA:
         scopes += ' admin';

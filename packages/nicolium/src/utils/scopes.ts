@@ -1,4 +1,4 @@
-import { getFeatures, HOLLO, ICESHRIMP_NET, PLEROMA, TOKI, type Instance } from 'pl-api';
+import { getFeatures, HOLLO, ICESHRIMP_NET, PLEROMA, TOKI, WORDPRESS, type Instance } from 'pl-api';
 import gte from 'semver/functions/gte';
 
 import { getInstance } from '@/stores/instance';
@@ -28,6 +28,7 @@ const getInstanceScopes = (
     switch (v.software) {
       case HOLLO:
       case ICESHRIMP_NET:
+      case WORDPRESS:
         break;
       case PLEROMA:
         scopes += ' admin';
