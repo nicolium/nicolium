@@ -55,7 +55,10 @@ const useTimeline = (
   useTimelineStream(streamConfig?.stream ?? '', streamConfig?.params, !!streamConfig?.stream);
 
   const fetcherRef = useRef(fetcher);
-  fetcherRef.current = fetcher;
+  
+  useEffect(() => {
+    fetcherRef.current = fetcher;
+  }, [fetcher]);
 
   const newestStatusId = useRef<string | undefined>(undefined);
 
