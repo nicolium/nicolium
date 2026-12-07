@@ -528,6 +528,7 @@ const Profile: React.FC<IProfile> = ({ id, ownAccount }) => {
                 outlineColor: colors.background,
                 borderRadius: 40,
               }}
+              isCat={account.is_cat}
             />
           </Pressable>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>

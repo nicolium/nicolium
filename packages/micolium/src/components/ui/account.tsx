@@ -46,6 +46,7 @@ interface IUIAccount extends Pick<TouchableRippleProps, 'onPress' | 'style'> {
   fullWidthPressable?: boolean;
   action?: React.JSX.Element;
   badge?: React.JSX.Element;
+  isCat?: boolean;
 }
 
 const UIAccount: React.FC<IUIAccount> = ({
@@ -64,6 +65,7 @@ const UIAccount: React.FC<IUIAccount> = ({
   onPress,
   action,
   badge,
+  isCat,
 }) => {
   const { colors } = useTheme();
 
@@ -79,6 +81,7 @@ const UIAccount: React.FC<IUIAccount> = ({
             description={avatarDescription}
             label={displayName || acct}
             size={40}
+            isCat={isCat}
           />
         </MaybeLink>
         {badge && (

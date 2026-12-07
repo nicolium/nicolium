@@ -73,6 +73,7 @@ const Account: React.FC<IAccount> = ({
           <ActionButton id={id} actionType={actionType} />
         ) : undefined)
       }
+      isCat={account.is_cat}
       {...props}
     />
   );

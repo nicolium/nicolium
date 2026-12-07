@@ -54,6 +54,7 @@ const Chat: React.FC<IChat> = ({ chat }) => {
             description={chat.account.avatar_description}
             label={chat.account.display_name || chat.account.acct}
             size={40}
+            isCat={chat.account.is_cat}
           />
           {chat.unread > 0 && (
             <View

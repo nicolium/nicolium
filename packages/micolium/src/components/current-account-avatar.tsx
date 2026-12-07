@@ -20,6 +20,7 @@ const CurrentAccountAvatar: React.FC<ICurrentAccountAvatar> = ({ size = 24 }) =>
       description={currentAccount?.avatar_description}
       label={currentAccount?.display_name || currentAccount?.acct}
       size={size}
+      isCat={currentAccount?.is_cat}
     />
   );
 };
