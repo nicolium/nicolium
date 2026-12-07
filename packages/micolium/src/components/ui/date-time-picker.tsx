@@ -9,6 +9,8 @@ import React from 'react';
 import { FormattedDate, FormattedMessage } from 'react-intl';
 import { Platform, type StyleProp, type ViewStyle } from 'react-native';
 
+import { useContrastLevel } from '@/hooks/use-contrast-level';
+
 interface IDateTimePicker {
   title: string;
   description?: string;
@@ -30,6 +32,8 @@ const DateTimePicker: React.FC<IDateTimePicker> = ({
   listItemStyle,
   withTime = true,
 }) => {
+  const contrastLevel = useContrastLevel();
+
   const [displayed, setDisplayed] = React.useState<false | 'date' | 'time'>(false);
   const [pickedDate, setPickedDate] = React.useState(initialDate);
 
@@ -79,7 +83,11 @@ const DateTimePicker: React.FC<IDateTimePicker> = ({
         descriptionNumberOfLines={0}
       />
       {displayed && (
-        <JetpackHost matchContents={{ vertical: true }} style={{ width: '100%' }}>
+        <JetpackHost
+          matchContents={{ vertical: true }}
+          style={{ width: '100%' }}
+          contrastLevel={contrastLevel}
+        >
           {displayed === 'date' ? (
             <JetpackDatePickerDialog
               onDateSelected={(date) => {

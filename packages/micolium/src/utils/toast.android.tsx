@@ -1,19 +1,26 @@
 import { Host, SnackbarHost, type SnackbarHostRef } from '@expo/ui/jetpack-compose';
 import React from 'react';
 
+import { useContrastLevel } from '@/hooks/use-contrast-level';
+
 import type { ToastAction } from 'sonner-native';
 
 const hostRef = React.createRef<SnackbarHostRef>();
 
-const ToastRoot = () => (
-  <Host
-    matchContents={{ vertical: true }}
-    pointerEvents='box-none'
-    style={{ position: 'absolute', left: 16, right: 16, bottom: 80 }}
-  >
-    <SnackbarHost ref={hostRef} />
-  </Host>
-);
+const ToastRoot = () => {
+  const contrastLevel = useContrastLevel();
+
+  return (
+    <Host
+      matchContents={{ vertical: true }}
+      pointerEvents='box-none'
+      style={{ position: 'absolute', left: 16, right: 16, bottom: 80 }}
+      contrastLevel={contrastLevel}
+    >
+      <SnackbarHost ref={hostRef} />
+    </Host>
+  );
+};
 
 type ToastData = {
   action?: ToastAction;

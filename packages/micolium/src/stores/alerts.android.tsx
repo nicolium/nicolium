@@ -3,6 +3,8 @@ import { useTheme } from '@mkljczk/react-native-paper';
 import React from 'react';
 import { create } from 'zustand';
 
+import { useContrastLevel } from '@/hooks/use-contrast-level';
+
 import type { AlertButton, AlertOptions } from 'react-native';
 
 type QueuedAlert = {
@@ -121,12 +123,13 @@ const QueuedAlertDialog: React.FC<IQueuedAlertDialog> = ({ alert }) => {
 };
 
 const AlertRoot = () => {
+  const contrastLevel = useContrastLevel();
   const currentAlert = useCurrentAlert();
 
   if (!currentAlert) return null;
 
   return (
-    <Host matchContents style={{ position: 'absolute' }}>
+    <Host matchContents style={{ position: 'absolute' }} contrastLevel={contrastLevel}>
       <QueuedAlertDialog key={currentAlert.id} alert={currentAlert} />
     </Host>
   );

@@ -17,6 +17,7 @@ import React from 'react';
 import { View } from 'react-native';
 
 import type { DropdownMenuItem } from './dropdown-menu';
+import { useContrastLevel } from '@/hooks/use-contrast-level';
 
 const jetpackItemContent = (item: DropdownMenuItem) => (
   <>
@@ -193,6 +194,8 @@ const JetpackDropdownMenuItems = <T extends Array<unknown>>(props: IDropdownMenu
 const DropdownMenu: <T extends Array<unknown> = []>(
   props: IDropdownMenu<T>,
 ) => React.JSX.Element = (props) => {
+  const contrastLevel = useContrastLevel();
+
   const [expanded, setExpanded] = React.useState(false);
   const [mounted, setMounted] = React.useState(false);
 
@@ -208,7 +211,10 @@ const DropdownMenu: <T extends Array<unknown> = []>(
   };
 
   return (
-    <JetpackHost matchContents={props.fullWidth ? { vertical: true } : true}>
+    <JetpackHost
+      matchContents={props.fullWidth ? { vertical: true } : true}
+      contrastLevel={contrastLevel}
+    >
       <JetpackRNHostView matchContents={props.fullWidth ? { vertical: true } : true}>
         <View>
           {typeof props.trigger === 'function'
