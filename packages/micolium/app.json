@@ -61,12 +61,6 @@
         }
       ],
       [
-        "./plugins/with-material3-theme.ts",
-        {
-          "theme": "material3-expressive"
-        }
-      ],
-      [
         "./plugins/with-android-drawables.ts",
         {
           "drawableFiles": [
