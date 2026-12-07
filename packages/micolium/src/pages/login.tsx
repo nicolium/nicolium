@@ -131,10 +131,10 @@ const LoginLayout: React.FC<ILoginLayout> = ({ children, footer }) => {
           {children}
         </ScrollView>
         <Appbar
+          backgroundColor={colors.surfaceContainer}
           style={{
             paddingHorizontal: 16,
             height: 64 + bottomInset,
-            backgroundColor: colors.surfaceContainer,
           }}
           safeAreaInsets={{ bottom: bottomInset }}
         >
@@ -197,7 +197,7 @@ const LoginScreen = ({ navigation }: NativeStackScreenProps<LoginStackParams, 'i
     <LoginLayout
       footer={
         <GlassButton
-          mode='contained'
+          mode='filled'
           onPress={submit}
           loading={loading}
           style={{ width: '100%' }}
@@ -346,7 +346,7 @@ const CredentialsScreen = ({
       footer={
         <View style={{ flex: 1, flexDirection: 'row', gap: 8, marginVertical: 8 }}>
           <GlassButton
-            mode='contained'
+            mode='filled'
             onPress={submit}
             loading={loading && !shouldForceAuthCodeFlow}
             style={{ flex: 1 }}
@@ -436,7 +436,7 @@ const OtpScreen = ({
     <LoginLayout
       footer={
         <GlassButton
-          mode='contained'
+          mode='filled'
           onPress={submit}
           loading={loading}
           style={{ flex: 1 }}

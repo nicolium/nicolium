@@ -78,7 +78,7 @@ const ActionButton: React.FC<IActionButton> = ({ id, actionType }) => {
           accessibilityLabel={intl.formatMessage(messages.reject)}
         />
         <IconButton
-          mode='contained'
+          mode='filled'
           icon={iconHelper(CheckIcon)}
           onPress={() => authorizeFollowRequest()}
           disabled={isPending}
@@ -92,7 +92,7 @@ const ActionButton: React.FC<IActionButton> = ({ id, actionType }) => {
   if (actionType === 'biting') {
     return (
       <Button
-        mode='contained-tonal'
+        mode='tonal'
         icon={iconHelper(ToothIcon)}
         onPress={() => biteAccount()}
         disabled={account.can_bite === false}

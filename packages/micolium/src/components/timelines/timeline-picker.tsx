@@ -17,6 +17,7 @@ import { Pressable, View } from 'react-native';
 
 import { CreateListDialog } from '@/components/create-list-dialog';
 import { DropdownMenu, type DropdownMenuItem } from '@/components/ui/dropdown-menu';
+import { iconHelper } from '@/components/ui/icon';
 import { useFeatures, useInstance } from '@/contexts/current-account-context';
 import { useEnableLiquidGlass } from '@/hooks/use-enable-liquid-glass';
 import { useAntennas } from '@/queries/accounts/use-antennas';
@@ -375,11 +376,11 @@ const TimelinePicker: React.FC<ITimelinePicker> = ({ navigation, active = 'home'
                 ]}
                 isInteractive
               >
-                <Icon source={TimelineIcon} size={24} />
+                <Icon source={iconHelper(TimelineIcon)} size={24} />
                 <View>
                   <Text variant='titleLarge'>{heading}</Text>
                 </View>
-                <Icon source={CaretDownIcon} size={16} />
+                <Icon source={iconHelper(CaretDownIcon)} size={16} />
               </MaybeGlassView>
             </Pressable>
           }

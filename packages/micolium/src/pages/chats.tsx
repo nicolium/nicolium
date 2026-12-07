@@ -16,6 +16,7 @@ import RelativeTimestamp from '@/components/relative-timestamp';
 import { Emojify } from '@/components/ui/emojify';
 import { EmptyMessage } from '@/components/ui/empty-message';
 import { Header } from '@/components/ui/header';
+import { iconHelper } from '@/components/ui/icon';
 import { LoadMore } from '@/components/ui/load-more';
 import { useChats } from '@/queries/chats';
 import { useSetting } from '@/stores/settings';
@@ -115,7 +116,7 @@ const Chat: React.FC<IChat> = ({ chat }) => {
                 <FormattedMessage id='chat.empty' defaultMessage='No messages yet.' />
               </Text>
             )}
-            {chat.last_message?.attachment && <Icon source={PaperclipIcon} size={16} />}
+            {chat.last_message?.attachment && <Icon source={iconHelper(PaperclipIcon)} size={16} />}
           </View>
         </View>
       </View>

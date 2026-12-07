@@ -165,7 +165,7 @@ const MemberAccount: React.FC<IMemberAccount> = ({ accountId, added, onAdd, onRe
       action={
         <IconButton
           icon={iconHelper(added ? XIcon : PlusIcon)}
-          mode={added ? 'contained-tonal' : 'outlined'}
+          mode={added ? 'tonal' : 'outlined'}
           onPress={() => {
             (added ? onRemove : onAdd)(accountId);
             haptics.selection();
@@ -247,7 +247,7 @@ const AccountMembersList: React.FC<IAccountMembersList> = ({
         {accountIds.map(renderAccount)}
         {query.hasNextPage && (
           <Button
-            mode='contained-tonal'
+            mode='tonal'
             onPress={query.fetchNextPage}
             loading={isFetching}
             style={{ alignSelf: 'center', marginVertical: 8 }}
@@ -650,7 +650,7 @@ const CreateListDialog: React.FC<ICreateListDialog> = ({
   const renderedEmoji = emoji ? (
     <Emoji emoji={emoji} url={emojiUrl?.url} shortcode={emojiUrl?.shortcode} />
   ) : (
-    <Icon source={FolderSimpleIcon} size={24} />
+    <Icon source={iconHelper(FolderSimpleIcon)} size={24} />
   );
 
   const formItems = React.useMemo(() => {

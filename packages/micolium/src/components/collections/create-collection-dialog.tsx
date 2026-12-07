@@ -146,7 +146,7 @@ const CollectionMemberAccount: React.FC<ICollectionMemberAccount> = ({
     action = (
       <IconButton
         icon={iconHelper(added ? XIcon : PlusIcon)}
-        mode={added ? 'contained-tonal' : 'outlined'}
+        mode={added ? 'tonal' : 'outlined'}
         disabled={!added && disabled}
         onPress={() => {
           (added ? onRemove : onAdd)(accountId);
@@ -181,7 +181,7 @@ const CollectionMemberAccount: React.FC<ICollectionMemberAccount> = ({
       style={{ paddingVertical: 8 }}
       badge={
         pending ? (
-          <Chip compact>
+          <Chip>
             <FormattedMessage id='collections.account.pending' defaultMessage='Pending' />
           </Chip>
         ) : undefined

@@ -28,7 +28,7 @@ const CollectionNotification: React.FC<ICollectionNotification> = ({ collection 
         <CollectionItem collection={collection} />
       </Card>
       {confirmRevoke && (
-        <Button mode='contained-tonal' onPress={confirmRevoke}>
+        <Button mode='tonal' onPress={confirmRevoke}>
           <FormattedMessage id='collections.revoke_inclusion' defaultMessage='Remove me' />
         </Button>
       )}

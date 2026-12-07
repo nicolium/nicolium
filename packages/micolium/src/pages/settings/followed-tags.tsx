@@ -28,7 +28,7 @@ const FollowedTag: React.FC<IFollowedTag> = ({ tag }) => {
       title={`#${tag.name}`}
       left={(props) => <List.Icon {...props} icon={iconHelper(HashIcon)} />}
       right={() => (
-        <Button mode='contained-tonal' onPress={() => unfollow()} loading={isPending}>
+        <Button mode='tonal' onPress={() => unfollow()} loading={isPending}>
           <FormattedMessage id='hashtag.unfollow.short' defaultMessage='Unfollow' />
         </Button>
       )}

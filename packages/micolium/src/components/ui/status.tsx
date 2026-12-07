@@ -75,7 +75,7 @@ const UIStatus: React.FC<IUIStatus> = ({
           </Text>
         </Card.Content>
         <Card.Actions>
-          <Button onPress={unfilterStatus} mode='contained'>
+          <Button onPress={unfilterStatus} mode='filled'>
             <FormattedMessage id='status.show_filter_reason' defaultMessage='Show anyway' />
           </Button>
         </Card.Actions>
@@ -125,7 +125,7 @@ const UIStatus: React.FC<IUIStatus> = ({
               <Card.Actions style={{ paddingTop: 0 }}>
                 <Button
                   mode='text'
-                  compact
+                  size='extra-small'
                   onPress={spoilerExpanded ? collapseStatusSpoiler : expandStatusSpoiler}
                   aria-expanded={spoilerExpanded}
                 >

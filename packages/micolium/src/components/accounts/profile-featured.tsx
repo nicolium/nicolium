@@ -90,7 +90,7 @@ const ProfileFeatured: React.FC<IProfileFeatured> = ({
 
           <View style={{ flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: 12 }}>
             <GlassButton
-              mode='contained-tonal'
+              mode='tonal'
               onPress={() => setCreateDialog(true)}
               icon={iconHelper(PlusIcon)}
             >

@@ -38,7 +38,7 @@ const MutedAccount: React.FC<IMutedAccount> = ({ accountId, expiresAt }) => {
       withLink
       action={
         <Button
-          mode={muting ? 'contained-tonal' : 'contained'}
+          mode={muting ? 'tonal' : 'filled'}
           onPress={() => (muting ? unmuteAccount() : muteAccount(undefined))}
           loading={isPendingMute}
         >
@@ -74,7 +74,7 @@ const BlockedAccount: React.FC<IBlockedAccount> = ({ accountId, expiresAt }) => 
       withLink
       action={
         <Button
-          mode={blocking ? 'contained-tonal' : 'contained'}
+          mode={blocking ? 'tonal' : 'filled'}
           onPress={() => (blocking ? unblockAccount() : blockAccount(undefined))}
           loading={isPendingBlock}
         >

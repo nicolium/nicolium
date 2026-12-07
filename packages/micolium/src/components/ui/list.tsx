@@ -211,7 +211,7 @@ const List: React.FC<IList> = ({ sections, style, colorVariant }) => {
                       right={() => (
                         <View style={{ gap: 2, alignItems: 'center', flexDirection: 'row' }}>
                           <Text style={{ maxWidth: 192 }}>{activeLabel}</Text>
-                          <Icon source={CaretUpDownIcon} size={16} />
+                          <Icon source={iconHelper(CaretUpDownIcon)} size={16} />
                         </View>
                       )}
                       containerStyle={{ alignItems: 'center' }}

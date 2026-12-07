@@ -163,7 +163,6 @@ const InteractionRequest: React.FC<IInteractionRequest> = ({ interactionRequest 
     <Chip
       mode='outlined'
       icon={iconHelper(icon)}
-      compact
       style={{ flexShrink: 1 }}
       textStyle={{ flexShrink: 1 }}
     >
@@ -182,7 +181,7 @@ const InteractionRequest: React.FC<IInteractionRequest> = ({ interactionRequest 
         accessibilityLabel={intl.formatMessage(messages.reject)}
       />
       <IconButton
-        mode='contained'
+        mode='filled'
         icon={iconHelper(CheckIcon)}
         onPress={() => handleAuthorize()}
         disabled={isPending}

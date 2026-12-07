@@ -15,7 +15,7 @@ import { iconHelper } from '../ui/icon';
 import type { SelectedStatus } from '@/queries/statuses/use-status';
 
 const StatusPinnedChip: React.FC = () => (
-  <Chip mode='outlined' icon={iconHelper(PushPinIcon)} compact>
+  <Chip mode='outlined' icon={iconHelper(PushPinIcon)}>
     <FormattedMessage id='status.pinned' defaultMessage='Pinned post' />
   </Chip>
 );
@@ -33,7 +33,6 @@ const StatusRebloggedChip: React.FC<IStatusRebloggedChip> = ({ accountIds }) => 
     <Chip
       mode='outlined'
       icon={iconHelper(RepeatIcon)}
-      compact
       style={{ flexShrink: 1 }}
       textStyle={{ flexShrink: 1 }}
     >
@@ -98,7 +97,6 @@ const StatusMaybeFollowedHashtagChip: React.FC<IStatusMaybeFollowedHashtagChip> 
     <Chip
       mode='outlined'
       icon={iconHelper(HashIcon)}
-      compact
       style={{ flexShrink: 1 }}
       textStyle={{ flexShrink: 1 }}
     >

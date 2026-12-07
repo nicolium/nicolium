@@ -100,7 +100,7 @@ const FollowButton: React.FC<IFollowButton> = ({ id, simple }) => {
     if (simple) {
       return (
         <Button
-          mode='contained-tonal'
+          mode='tonal'
           onPress={handleUnfollow}
           disabled={!relationship}
           loading={isPendingFollow}
@@ -228,7 +228,7 @@ const FollowButton: React.FC<IFollowButton> = ({ id, simple }) => {
 
   if (relationship?.blocking) {
     return (
-      <Button mode='contained-tonal' onPress={() => unblockAccount()} loading={isPendingUnblock}>
+      <Button mode='tonal' onPress={() => unblockAccount()} loading={isPendingUnblock}>
         <FormattedMessage
           id='account.unblock'
           defaultMessage='Unblock @{name}'
@@ -241,7 +241,7 @@ const FollowButton: React.FC<IFollowButton> = ({ id, simple }) => {
   if (relationship?.requested) {
     return (
       <Button
-        mode='contained-tonal'
+        mode='tonal'
         onPress={() => {
           haptics.toggleOff();
           unfollowAccount();
@@ -255,7 +255,7 @@ const FollowButton: React.FC<IFollowButton> = ({ id, simple }) => {
 
   return (
     <Button
-      mode='contained'
+      mode='filled'
       onPress={() =>
         followAccount(undefined, {
           onSuccess: () => haptics.toggleOn(),

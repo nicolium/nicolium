@@ -53,7 +53,7 @@ const UserList: React.FC<IUserList> = ({ accountId, list, added, style }) => {
             list.emoji ? (
               <Emoji emoji={list.emoji} url={list.emoji_url || undefined} size={24} />
             ) : (
-              <Icon {...props} source={ListDashesIcon} />
+              <Icon {...props} source={iconHelper(ListDashesIcon)} />
             )
           }
         />
@@ -62,7 +62,7 @@ const UserList: React.FC<IUserList> = ({ accountId, list, added, style }) => {
       right={() => (
         <IconButton
           icon={iconHelper(added ? XIcon : PlusIcon)}
-          mode={added ? 'contained-tonal' : 'outlined'}
+          mode={added ? 'tonal' : 'outlined'}
           onPress={() => {
             (added ? removeFromList : addToList)([accountId]);
             haptics.selection();

@@ -29,11 +29,7 @@ const LoadMore: React.FC<ILoadMore> = ({ query }) => {
 
   return (
     <View style={{ paddingVertical: 8, paddingHorizontal: 16, alignItems: 'center' }}>
-      <Button
-        mode='contained-tonal'
-        onPress={() => query.fetchNextPage()}
-        loading={query.isFetching}
-      >
+      <Button mode='tonal' onPress={() => query.fetchNextPage()} loading={query.isFetching}>
         <FormattedMessage id='status.load_more' defaultMessage='Load more' />
       </Button>
     </View>

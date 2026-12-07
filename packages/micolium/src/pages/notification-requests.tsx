@@ -120,7 +120,7 @@ const NotificationRequest: React.FC<INotificationRequest> = ({ request }) => {
             accessibilityLabel={intl.formatMessage(messages.dismiss)}
           />
           <IconButton
-            mode='contained'
+            mode='filled'
             icon={iconHelper(CheckIcon)}
             onPress={accept}
             disabled={isPending}

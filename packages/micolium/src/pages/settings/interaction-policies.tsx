@@ -136,7 +136,7 @@ const InteractionPoliciesScreen = (
 
               <View style={{ flexDirection: 'row', gap: 8, padding: 16 }}>
                 <GlassButton
-                  mode='contained'
+                  mode='filled'
                   onPress={handleSubmit}
                   disabled={isUpdating}
                   loading={isUpdating}

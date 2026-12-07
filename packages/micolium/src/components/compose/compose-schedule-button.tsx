@@ -36,7 +36,7 @@ const ComposeScheduleButton: React.FC<ICompose> = ({ composeId }) => {
     <IconButton
       icon={iconHelper(CalendarPlusIcon)}
       style={{ marginHorizontal: 0 }}
-      mode={active ? 'contained' : undefined}
+      mode={active ? 'filled' : undefined}
       selected={active}
       onPress={handlePress}
       accessibilityLabel={intl.formatMessage(

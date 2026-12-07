@@ -374,13 +374,7 @@ const Notification: React.FC<INotification> = (props) => {
       }}
     >
       <View style={{ flexDirection: 'row' }}>
-        <Chip
-          mode='outlined'
-          icon={icon}
-          compact
-          style={{ flexShrink: 1 }}
-          textStyle={{ flexShrink: 1 }}
-        >
+        <Chip mode='outlined' icon={icon} style={{ flexShrink: 1 }} textStyle={{ flexShrink: 1 }}>
           {message}
         </Chip>
       </View>

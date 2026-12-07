@@ -150,7 +150,7 @@ const Option: React.FC<IOption> = ({
               <IconButton
                 key='x'
                 icon={iconHelper(XIcon)}
-                size={20}
+                iconSize={20}
                 style={{ margin: 0 }}
                 onPress={() => onRemove(index)}
                 accessibilityLabel={intl.formatMessage(messages.removeOption)}

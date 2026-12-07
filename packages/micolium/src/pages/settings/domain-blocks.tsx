@@ -44,7 +44,7 @@ const Domain: React.FC<IDomain> = ({ domain }) => {
       title={domain}
       left={(props) => <List.Icon {...props} icon={iconHelper(GlobeSimpleXIcon)} />}
       right={() => (
-        <Button mode='contained-tonal' onPress={() => unblockDomain(domain)} loading={isPending}>
+        <Button mode='tonal' onPress={() => unblockDomain(domain)} loading={isPending}>
           <FormattedMessage id='account.unblock.short' defaultMessage='Unblock' />
         </Button>
       )}
@@ -133,10 +133,8 @@ const DomainBlocksScreen = ({
     <>
       <Appbar.Header
         mode='small'
+        backgroundColor={colors.surfaceContainer}
         style={[
-          {
-            backgroundColor: colors.surfaceContainer,
-          },
           colorScheme === 'dark' &&
             blackTheme && {
               borderBottomWidth: 1,

@@ -13,6 +13,7 @@ import { FormattedMessage } from 'react-intl';
 import { useColorScheme, View } from 'react-native';
 
 import RelativeTimestamp from '@/components/relative-timestamp';
+import { iconHelper } from '@/components/ui/icon';
 import { usePollQuery, usePollVoteMutation } from '@/queries/statuses/use-poll';
 import { haptics } from '@/utils/haptics';
 
@@ -118,7 +119,7 @@ const StatusPoll: React.FC<IStatusPoll> = ({ status, translation }) => {
                 </Text>
                 {voted && (
                   <View style={{ flex: voted ? 1 : undefined }}>
-                    <Icon source={CheckIcon} size={18} />
+                    <Icon source={iconHelper(CheckIcon)} size={18} />
                   </View>
                 )}
                 {showResults && <Text variant='labelSmall'>{Math.round(percent)}%</Text>}
@@ -169,7 +170,7 @@ const StatusPoll: React.FC<IStatusPoll> = ({ status, translation }) => {
           {!showResults && (
             <Button
               style={{ flex: 1 }}
-              mode='contained'
+              mode='filled'
               disabled={!selected.length}
               loading={isPending}
               onPress={() =>
@@ -185,7 +186,7 @@ const StatusPoll: React.FC<IStatusPoll> = ({ status, translation }) => {
           )}
           <Button
             style={{ flex: 1 }}
-            mode='contained-tonal'
+            mode='tonal'
             onPress={() => setShowResults((value) => !value)}
           >
             {showResults ? (

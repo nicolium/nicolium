@@ -62,7 +62,6 @@ const StatusEmojiReactions: React.FC<IStatusEmojiReactions> = ({ status }) => {
               });
             }
           }}
-          compact
         >
           {emoji.count}
         </Chip>

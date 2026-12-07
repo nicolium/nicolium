@@ -236,7 +236,7 @@ const StatusVideo: React.FC<IMediaVideo> = ({ media, compact, language }) => {
                 </Pressable>
               ) : (
                 <IconButton
-                  mode='contained'
+                  mode='filled'
                   icon={(props) => <PlayIcon {...props} weight='fill' />}
                   onPress={() => setActive(true)}
                   accessibilityLabel={intl.formatMessage(messages.play)}
@@ -341,7 +341,7 @@ const StatusMedia: React.FC<IStatusMedia> = ({
             zIndex: 1,
             borderRadius: shapes.corner.medium,
           }}
-          mode='contained'
+          mode='filled'
           onPress={mediaVisible ? hideStatusMedia : revealStatusMedia}
           accessibilityLabel={intl.formatMessage(mediaVisible ? messages.hide : messages.show)}
         />
@@ -386,7 +386,7 @@ const StatusMedia: React.FC<IStatusMedia> = ({
                   />
                 )}
               </Text>
-              <Button compact onPress={revealStatusMedia}>
+              <Button mode='text' size='extra-small' onPress={revealStatusMedia}>
                 <FormattedMessage id='moderation_overlay.show' defaultMessage='Show content' />
               </Button>
             </>
@@ -448,7 +448,7 @@ const StatusMedia: React.FC<IStatusMedia> = ({
               content={media.description}
             >
               {(props) => (
-                <Chip {...props} mode='outlined' compact>
+                <Chip {...props} mode='outlined'>
                   {intl.formatMessage(messages.altIndicator).toUpperCase()}
                 </Chip>
               )}

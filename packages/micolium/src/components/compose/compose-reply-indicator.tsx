@@ -49,7 +49,7 @@ const ComposeReplyIndicator: React.FC<ICompose> = ({ composeId }) => {
                 draft.inReplyToId = null;
               })
             }
-            size={20}
+            iconSize={20}
           />
         )}
       </View>

@@ -75,7 +75,6 @@ const AnnouncementReactions: React.FC<IAnnouncementReactions> = ({ announcement 
           mode={reaction.me ? 'flat' : 'outlined'}
           icon={() => <Emoji emoji={reaction.name} url={reaction.url ?? undefined} />}
           onPress={() => handleReact(reaction)}
-          compact
         >
           {reaction.count}
         </Chip>
@@ -84,7 +83,7 @@ const AnnouncementReactions: React.FC<IAnnouncementReactions> = ({ announcement 
         <IconButton
           icon={iconHelper(SmileyIcon)}
           mode='outlined'
-          size={16}
+          iconSize={16}
           onPress={handleOpenPicker}
           accessibilityLabel={intl.formatMessage(messages.addEmoji)}
           style={{ margin: 0 }}

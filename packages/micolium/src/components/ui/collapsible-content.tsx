@@ -59,7 +59,7 @@ const CollapsibleContent: React.FC<ICollapsibleContent> = ({
         >
           {showExpand && (
             <Button
-              mode='contained-tonal'
+              mode='tonal'
               onPress={() => setCollapsed(false)}
               style={{
                 position: 'absolute',

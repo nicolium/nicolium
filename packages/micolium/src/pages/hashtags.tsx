@@ -94,6 +94,7 @@ const HashtagsScreen = ({
     <>
       <Appbar.Header
         mode='small'
+        backgroundColor={isScrolled ? colors.surfaceContainer : undefined}
         style={[
           {
             position: 'absolute',
@@ -101,7 +102,6 @@ const HashtagsScreen = ({
             left: 0,
             right: 0,
             zIndex: 1,
-            backgroundColor: isScrolled ? colors.surfaceContainer : undefined,
           },
           colorScheme === 'dark' &&
             blackTheme &&
@@ -170,7 +170,7 @@ const HashtagsScreen = ({
               )}
               {!accountId && (
                 <Button
-                  mode={hashtag?.following ? 'contained-tonal' : 'contained'}
+                  mode={hashtag?.following ? 'tonal' : 'filled'}
                   disabled={!hashtag || isFollowPending}
                   loading={isFollowPending}
                   onPress={() => (hashtag?.following ? unfollowHashtag() : followHashtag())}

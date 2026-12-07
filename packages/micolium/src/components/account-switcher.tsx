@@ -70,6 +70,7 @@ const AccountSwitcher = () => {
           );
         })}
         <Button
+          mode='text'
           style={{ margin: 'auto', marginTop: 8 }}
           icon={iconHelper(PlusIcon)}
           onPress={() => {

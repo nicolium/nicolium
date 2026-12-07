@@ -79,9 +79,9 @@ const CustomEmojiCategory: React.FC<ICustomEmojiCategory> = ({ category }) => {
               haptics.selection();
               closeEmojiPicker();
             }}
-            mode={selected ? 'contained-tonal' : 'outlined'}
+            mode={selected ? 'tonal' : 'outlined'}
             icon={() => renderEmoji(emoji)}
-            size={24}
+            iconSize={24}
             accessibilityState={{ selected }}
             accessibilityLabel={emoji.shortcode}
           />
@@ -144,9 +144,9 @@ const EmojiCategory: React.FC<IEmojiCategory> = ({ category }) => {
             haptics.selection();
             closeEmojiPicker();
           }}
-          mode={selected ? 'contained-tonal' : 'outlined'}
+          mode={selected ? 'tonal' : 'outlined'}
           icon={() => <Text style={{ fontSize: 24 }}>{emoji}</Text>}
-          size={24}
+          iconSize={24}
           accessibilityState={{ selected }}
         />
       );
@@ -186,14 +186,14 @@ const EmojiSearchResults: React.FC<IEmojiSearchResults> = ({ searchResults }) =>
             haptics.selection();
             closeEmojiPicker();
           }}
-          mode={selected ? 'contained-tonal' : 'outlined'}
+          mode={selected ? 'tonal' : 'outlined'}
           icon={() => (
             <EmojiComponent
               emoji={emoji.custom ? emoji.id : emoji.native}
               url={emoji.custom ? emoji.imageUrl : undefined}
             />
           )}
-          size={24}
+          iconSize={24}
           accessibilityState={{ selected }}
         />
       );

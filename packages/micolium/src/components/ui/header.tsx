@@ -23,10 +23,8 @@ const Header = ({ navigation, route, options, back, withBottomBorder = true }: I
   return (
     <Appbar.Header
       mode='small'
+      backgroundColor={colors.surfaceContainer}
       style={[
-        {
-          backgroundColor: colors.surfaceContainer,
-        },
         withBottomBorder &&
           colorScheme === 'dark' &&
           blackTheme && {

@@ -49,7 +49,7 @@ const ComposeQuoteIndicator: React.FC<ICompose> = ({ composeId }) => {
                 draft.quoteId = null;
               })
             }
-            size={20}
+            iconSize={20}
           />
         )}
       </View>

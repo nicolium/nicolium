@@ -4,7 +4,14 @@ import { ArrowLeftIcon } from 'phosphor-react-native/src/icons/ArrowLeft';
 import { CaretLeftIcon } from 'phosphor-react-native/src/icons/CaretLeft';
 import React from 'react';
 import { defineMessages, useIntl } from 'react-intl';
-import { Platform, Pressable, View, type PressableProps } from 'react-native';
+import {
+  Platform,
+  Pressable,
+  View,
+  type PressableProps,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { useEnableLiquidGlass } from '@/hooks/use-enable-liquid-glass';
@@ -17,7 +24,9 @@ const messages = defineMessages({
   back: { id: 'card.back.label', defaultMessage: 'Back' },
 });
 
-interface IHeaderIconButton extends PressableProps {
+interface IHeaderIconButton extends Omit<PressableProps, 'onPress' | 'style'> {
+  onPress?: () => void;
+  style?: StyleProp<ViewStyle>;
   icon: PhosphorIcon;
   badge?: number;
   visible?: boolean;
@@ -77,7 +86,7 @@ const HeaderIconButton: React.FC<IHeaderIconButton> = ({
 
   return (
     <View style={{ position: 'relative' }}>
-      <Appbar.Action icon={iconHelper(icon)} size={32} {...props} />
+      <Appbar.Action icon={iconHelper(icon)} iconSize={32} {...props} />
       <Badge style={{ position: 'absolute', top: 4, right: 4 }} visible={!!badge}>
         {badge}
       </Badge>
@@ -85,7 +94,7 @@ const HeaderIconButton: React.FC<IHeaderIconButton> = ({
   );
 };
 
-const HeaderBackButton: React.FC<PressableProps> = (props) => {
+const HeaderBackButton: React.FC<Omit<IHeaderIconButton, 'icon'>> = (props) => {
   const intl = useIntl();
 
   return (

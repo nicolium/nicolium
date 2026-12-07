@@ -150,10 +150,8 @@ const FiltersScreen = ({ navigation }: NativeStackScreenProps<SettingsStackParam
     <>
       <Appbar.Header
         mode='small'
+        backgroundColor={colors.surfaceContainer}
         style={[
-          {
-            backgroundColor: colors.surfaceContainer,
-          },
           colorScheme === 'dark' &&
             blackTheme && {
               borderBottomWidth: 1,
@@ -375,7 +373,7 @@ const FilterEditorScreen = ({
                   ? ({ style }) => (
                       <IconButton
                         icon={iconHelper(XIcon)}
-                        size={20}
+                        iconSize={20}
                         style={[style, { margin: 0 }]}
                         onPress={() => handleRemoveKeyword(index)}
                         accessibilityLabel={intl.formatMessage(messages.removeKeyword)}
@@ -488,7 +486,7 @@ const FilterEditorScreen = ({
           </GlassButton>
         )}
         <GlassButton
-          mode='contained'
+          mode='filled'
           onPress={handleSubmit}
           disabled={!canSubmit}
           loading={isCreating || isUpdating}

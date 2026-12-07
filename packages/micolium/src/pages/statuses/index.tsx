@@ -103,10 +103,8 @@ const StatusHeader = ({ navigation, route, back }: NativeStackHeaderProps) => {
   return (
     <Appbar.Header
       mode='small'
+      backgroundColor={colors.surfaceContainer}
       style={[
-        {
-          backgroundColor: colors.surfaceContainer,
-        },
         colorScheme === 'dark' &&
           blackTheme && {
             borderBottomWidth: 1,

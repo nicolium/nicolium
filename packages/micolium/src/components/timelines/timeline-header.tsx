@@ -372,10 +372,8 @@ const TimelineHeader = ({ navigation, route }: NativeStackHeaderProps) => {
   const header = (
     <Appbar.Header
       mode='small'
+      backgroundColor={glassEffect ? 'transparent' : colors.surfaceContainer}
       style={[
-        {
-          backgroundColor: glassEffect ? 'transparent' : colors.surfaceContainer,
-        },
         colorScheme === 'dark' &&
           blackTheme &&
           !glassEffect && {

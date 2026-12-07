@@ -1,4 +1,4 @@
-import { BottomNavigation, useTheme } from '@mkljczk/react-native-paper';
+import { NavigationBar, useTheme } from '@mkljczk/react-native-paper';
 import { type BottomTabBarProps, createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import {
   CommonActions,
@@ -166,17 +166,11 @@ const TabBar = ({ navigation, state, descriptors }: BottomTabBarProps) => {
   const { openAccountSwitcher } = useUiStoreActions();
 
   return (
-    <BottomNavigation.Bar
-      navigationState={{
-        ...state,
-        routes: state.routes.map((route) => ({
-          ...route,
-          // remove after migrating to upstream react native paper
-          badge: descriptors[route.key].options.tabBarBadge,
-        })),
-      }}
+    <NavigationBar
+      navigationState={state}
+      getBadge={({ route }) => descriptors[route.key].options.tabBarBadge}
       safeAreaInsets={insets}
-      onTabPress={({ route, preventDefault }) => {
+      onTabPress={({ route }) => {
         const isRepeatedPress = state.routes[state.index].key === route.key;
 
         const event = navigation.emit({
@@ -190,9 +184,7 @@ const TabBar = ({ navigation, state, descriptors }: BottomTabBarProps) => {
             },
           },
         });
-        if (event.defaultPrevented) {
-          preventDefault();
-        } else {
+        if (!event.defaultPrevented) {
           navigation.dispatch({
             ...CommonActions.navigate(route.name, route.params),
             target: state.key,

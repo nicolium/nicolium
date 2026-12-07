@@ -166,6 +166,7 @@ const Sheet: React.FC<IDialogOrSheet> = ({
                 action && (
                   <React.Fragment key={i}>
                     <Button
+                      mode='text'
                       onPress={action.onPress}
                       loading={action.loading}
                       disabled={action.disabled}
@@ -222,32 +223,33 @@ const Dialog: React.FC<IDialogOrSheet> = ({ children, title, actions, visible, h
   const displayedActions = actions.filter((action) => !action?.sheetOnly);
 
   return (
-    <PaperDialog visible={visible} onDismiss={handleDismiss} style={{ maxHeight: height * 0.8 }}>
-      <PaperDialog.Title>{title}</PaperDialog.Title>
-      <PaperDialog.ScrollArea>
-        <ScrollView>{children}</ScrollView>
-      </PaperDialog.ScrollArea>
-      {displayedActions.length > 0 && (
-        <PaperDialog.Actions>
-          {displayedActions.map(
-            (action, i) =>
-              action && (
-                <React.Fragment key={i}>
-                  {i === displayedActions.length - 1 && <View style={{ flex: 1 }} />}
-                  <Button
-                    onPress={action.onPress}
-                    loading={action.loading}
-                    disabled={action.disabled}
-                    textColor={action.destructive ? colors.error : undefined}
-                  >
-                    {action.label}
-                  </Button>
-                </React.Fragment>
-              ),
-          )}
-        </PaperDialog.Actions>
+    <PaperDialog
+      visible={visible}
+      onDismiss={handleDismiss}
+      style={{ maxHeight: height * 0.8 }}
+      title={title}
+      content={children}
+      scrollable
+      actions={displayedActions.flatMap((action, i) =>
+        action
+          ? [
+              ...(i === displayedActions.length - 1 && i > 0
+                ? [<View key={`spacer-${i}`} style={{ flex: 1 }} />]
+                : []),
+              <Button
+                key={i}
+                mode='text'
+                onPress={action.onPress}
+                loading={action.loading}
+                disabled={action.disabled}
+                textColor={action.destructive ? colors.error : undefined}
+              >
+                {action.label}
+              </Button>,
+            ]
+          : [],
       )}
-    </PaperDialog>
+    />
   );
 };
 

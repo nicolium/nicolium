@@ -79,7 +79,7 @@ const ProfileMediaItem: React.FC<IProfileMediaItem> = ({ item }) => {
             zIndex: 1,
             borderRadius: shapes.corner.medium,
           }}
-          mode='contained'
+          mode='filled'
           onPress={() =>
             mediaVisible ? hideStatusMedia(item.status_id) : revealStatusMedia(item.status_id)
           }

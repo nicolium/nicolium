@@ -187,7 +187,7 @@ const FollowRequestedChip: React.FC<IFollowRequestedChip> = ({ account }) => {
   return (
     <DropdownMenu
       trigger={
-        <Chip key='requested' mode='flat' compact onPress={() => {}}>
+        <Chip key='requested' mode='flat' onPress={() => {}}>
           <FormattedMessage
             id='account.requested_follow'
             defaultMessage='Requested to follow you'
@@ -266,13 +266,13 @@ const Profile: React.FC<IProfile> = ({ id, ownAccount }) => {
 
     if (account.relationship?.followed_by) {
       chips.push(
-        <Chip key='followed_by' mode='flat' compact>
+        <Chip key='followed_by' mode='flat'>
           <FormattedMessage id='account.follows_you' defaultMessage='Follows you' />
         </Chip>,
       );
     } else if (account.relationship?.blocking) {
       chips.push(
-        <Chip key='blocked' mode='flat' compact>
+        <Chip key='blocked' mode='flat'>
           <FormattedMessage id='account.blocked' defaultMessage='Blocked' />
         </Chip>,
       );
@@ -282,13 +282,13 @@ const Profile: React.FC<IProfile> = ({ id, ownAccount }) => {
 
     if (account.relationship?.muting) {
       chips.push(
-        <Chip key='muted' mode='flat' compact>
+        <Chip key='muted' mode='flat'>
           <FormattedMessage id='account.muted' defaultMessage='Muted' />
         </Chip>,
       );
     } else if (account.relationship?.domain_blocking) {
       chips.push(
-        <Chip key='domain_blocked' mode='flat' compact>
+        <Chip key='domain_blocked' mode='flat'>
           <FormattedMessage id='account.domain_blocked' defaultMessage='Domain hidden' />
         </Chip>,
       );
@@ -533,7 +533,7 @@ const Profile: React.FC<IProfile> = ({ id, ownAccount }) => {
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
             {ownAccount ? (
               <GlassButton
-                mode='contained-tonal'
+                mode='tonal'
                 onPress={() =>
                   navigation.navigate('settings', {
                     screen: 'edit_profile',
@@ -573,7 +573,7 @@ const Profile: React.FC<IProfile> = ({ id, ownAccount }) => {
                           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                             <Text>{field.name}</Text>
                             {field.verified_at && (
-                              <Chip compact>
+                              <Chip>
                                 <FormattedMessage
                                   id='status.verified_field'
                                   defaultMessage='Verified'
@@ -687,10 +687,8 @@ const Profile: React.FC<IProfile> = ({ id, ownAccount }) => {
       <Animated.View style={headerStyle}>
         <Appbar.Header
           mode='small'
+          backgroundColor={colors.surfaceContainer}
           style={[
-            {
-              backgroundColor: colors.surfaceContainer,
-            },
             colorScheme === 'dark' &&
               blackTheme && {
                 borderBottomWidth: 1,

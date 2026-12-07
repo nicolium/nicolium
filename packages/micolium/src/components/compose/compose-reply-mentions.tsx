@@ -74,7 +74,7 @@ const ComposeReplyMentionAccount: React.FC<IComposeReplyMentionAccount> = ({
         author ? undefined : (
           <IconButton
             icon={iconHelper(added ? XIcon : PlusIcon)}
-            mode={added ? 'contained-tonal' : 'outlined'}
+            mode={added ? 'tonal' : 'outlined'}
             onPress={handlePress}
             accessibilityLabel={intl.formatMessage(added ? messages.remove : messages.add)}
           />

@@ -63,9 +63,10 @@ const StatusTranslateButton: React.FC<ITranslateButton> = ({ status }) => {
 
   const button = (
     <Button
+      mode='text'
       icon={iconHelper(TranslateIcon)}
       onPress={handleTranslate}
-      compact
+      size='extra-small'
       style={{ alignSelf: 'flex-start' }}
     >
       {translationLabel()}

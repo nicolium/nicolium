@@ -366,7 +366,7 @@ const ComposeFooter: React.FC<IComposeFooter> = ({
         <IconButton
           icon={iconHelper(ChartBarIcon)}
           style={{ marginHorizontal: 0 }}
-          mode={poll ? 'contained' : undefined}
+          mode={poll ? 'filled' : undefined}
           selected={!!poll}
           onPress={() =>
             updateCompose(COMPOSE_ID, (draft) => {
@@ -381,7 +381,7 @@ const ComposeFooter: React.FC<IComposeFooter> = ({
         <IconButton
           icon={iconHelper(WarningIcon)}
           style={{ marginHorizontal: 0 }}
-          mode={sensitive ? 'contained' : undefined}
+          mode={sensitive ? 'filled' : undefined}
           selected={sensitive}
           onPress={() =>
             updateCompose(COMPOSE_ID, (draft) => {
@@ -433,7 +433,7 @@ const ComposeFooter: React.FC<IComposeFooter> = ({
       </View>
       {!glassEffect && (
         <Button
-          mode='contained'
+          mode='filled'
           icon={iconHelper(publishButtonIcon)}
           onPress={handlePublish}
           loading={isSubmitting}

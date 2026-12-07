@@ -1094,10 +1094,8 @@ const EditProfileScreen = ({
     <>
       <Appbar.Header
         mode='small'
+        backgroundColor={theme.colors.surfaceContainer}
         style={[
-          {
-            backgroundColor: theme.colors.surfaceContainer,
-          },
           colorScheme === 'dark' &&
             blackTheme && {
               borderBottomWidth: 1,

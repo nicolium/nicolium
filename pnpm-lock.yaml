@@ -89,7 +89,7 @@ importers:
         version: 0.3.0
       '@mkljczk/react-native-paper':
         specifier: github:mkljczk/react-native-paper
-        version: https://codeload.github.com/mkljczk/react-native-paper/tar.gz/fe1403d038992fc86253a14c1f61b220f0ca23e4(9b98c3d9aa5c7142e4b3ba2582188ed0)
+        version: https://codeload.github.com/mkljczk/react-native-paper/tar.gz/0c554718a1e3a9635195fb7cab29ea7ef7681d21(9b98c3d9aa5c7142e4b3ba2582188ed0)
       '@native-html/render':
         specifier: ^1.0.4
         version: 1.0.4(@types/react@19.3.0)(react-native@0.88.1(@babel/core@7.29.13(supports-color@10.2.2))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
@@ -2918,9 +2918,9 @@ packages:
     peerDependencies:
       astro: ^7.0.0
 
-  '@mkljczk/react-native-paper@https://codeload.github.com/mkljczk/react-native-paper/tar.gz/fe1403d038992fc86253a14c1f61b220f0ca23e4':
-    resolution: {gitHosted: true, integrity: sha512-27tUzvIKNEixUJSFvUtRaMXi8ugS6g+0kgnMarGYLHDsZ/e4+hGrWvYWf5/c25/JqiszevCg22l+3qHN7l1E0A==, tarball: https://codeload.github.com/mkljczk/react-native-paper/tar.gz/fe1403d038992fc86253a14c1f61b220f0ca23e4}
-    version: 6.0.0-alpha.1
+  '@mkljczk/react-native-paper@https://codeload.github.com/mkljczk/react-native-paper/tar.gz/0c554718a1e3a9635195fb7cab29ea7ef7681d21':
+    resolution: {gitHosted: true, integrity: sha512-FWWWzMYVThhAW+FTz3KWrGRh1wVlUQPYHd+wH5Q9fqJmKAvwpQSVv+qbONgjS7FecZkXTUndMdn5DooLOQQLqw==, tarball: https://codeload.github.com/mkljczk/react-native-paper/tar.gz/0c554718a1e3a9635195fb7cab29ea7ef7681d21}
+    version: 6.0.0-alpha.5
     peerDependencies:
       react: '*'
       react-native: '*'
@@ -12287,7 +12287,7 @@ snapshots:
     dependencies:
       astro: 7.4.11(@astrojs/markdown-remark@7.3.8(supports-color@10.2.2))(@types/node@26.6.6)(esbuild@0.28.2)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(yaml@2.9.1)
 
-  '@mkljczk/react-native-paper@https://codeload.github.com/mkljczk/react-native-paper/tar.gz/fe1403d038992fc86253a14c1f61b220f0ca23e4(9b98c3d9aa5c7142e4b3ba2582188ed0)':
+  '@mkljczk/react-native-paper@https://codeload.github.com/mkljczk/react-native-paper/tar.gz/0c554718a1e3a9635195fb7cab29ea7ef7681d21(9b98c3d9aa5c7142e4b3ba2582188ed0)':
     dependencies:
       '@callstack/react-theme-provider': 3.0.9(react@19.3.1)
       color: 3.2.1
