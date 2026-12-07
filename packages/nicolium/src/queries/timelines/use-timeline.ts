@@ -53,9 +53,6 @@ const useTimeline = (
   const queryClient = useQueryClient();
   const client = useClient();
 
-  const streamConfigRef = useRef(streamConfig);
-  streamConfigRef.current = streamConfig;
-
   const { connected: streamingConnected } = useTimelineStream(
     streamConfig?.stream ?? '',
     streamConfig?.params,
