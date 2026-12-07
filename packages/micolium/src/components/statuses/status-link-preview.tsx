@@ -31,9 +31,11 @@ const StatusLinkPreview: React.FC<IStatusLinkPreview> = ({ status }) => {
         />
       )}
       <Card.Content style={{ gap: 4, paddingTop: status.card.image ? undefined : 16 }}>
-        <Text variant='titleMedium' numberOfLines={2}>
-          {status.card.title}
-        </Text>
+        {status.card.title && (
+          <Text variant='titleMedium' numberOfLines={2}>
+            {status.card.title}
+          </Text>
+        )}
         {status.card.description && (
           <Text variant='bodyMedium' numberOfLines={2}>
             {status.card.description}

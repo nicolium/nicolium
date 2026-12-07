@@ -212,16 +212,15 @@ const Status: React.FC<IStatus> = ({
     if (!actualStatus?.created_at) return;
 
     const time = isOnlyHour(actualStatus.search_index);
+    if (!time) return false;
+
     const publishedHour = new Intl.DateTimeFormat('en-US', {
       hour: '2-digit',
       minute: '2-digit',
       hourCycle: 'h23',
       timeZone: intl.timeZone,
     }).format(new Date(actualStatus.created_at));
-
-    if (!time || !publishedHour) {
-      return false;
-    }
+    if (!publishedHour) return false;
 
     const [hour, minute] = time.split(':').map(Number);
     const [publishedHourValue, publishedMinute] = publishedHour.split(':').map(Number);
