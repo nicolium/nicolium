@@ -70,6 +70,7 @@ const AvatarCatEar: React.FC<{ size: number; side: 'left' | 'right' }> = ({ size
 
   return (
     <View
+      accessibilityElementsHidden
       style={{
         position: 'absolute',
         top: -earSize * 0.2,
