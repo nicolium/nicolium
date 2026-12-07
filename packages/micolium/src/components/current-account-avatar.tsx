@@ -13,7 +13,7 @@ const CurrentAccountAvatar: React.FC<ICurrentAccountAvatar> = ({ size = 24 }) =>
 
   return (
     <Avatar
-      key={currentAccount?.id}
+      recyclingKey={currentAccount?.id}
       default={currentAccount?.avatar_default}
       src={currentAccount?.avatar}
       staticSrc={currentAccount?.avatar_static}

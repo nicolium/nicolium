@@ -47,7 +47,7 @@ const Chat: React.FC<IChat> = ({ chat }) => {
       >
         <View style={{ position: 'relative' }}>
           <Avatar
-            key={chat.account.id}
+            recyclingKey={chat.account.id}
             default={chat.account.avatar_default}
             src={chat.account.avatar}
             staticSrc={chat.account.avatar_static}

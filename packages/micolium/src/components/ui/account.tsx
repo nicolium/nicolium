@@ -72,7 +72,7 @@ const UIAccount: React.FC<IUIAccount> = ({
       <View style={{ position: 'relative' }}>
         <MaybeLink onPress={onPress} fullWidthPressable={fullWidthPressable}>
           <Avatar
-            key={id}
+            recyclingKey={id}
             default={!avatarSrc}
             src={avatarSrc}
             staticSrc={avatarStaticSrc}

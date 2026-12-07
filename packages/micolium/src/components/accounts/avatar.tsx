@@ -7,7 +7,7 @@ import { StillImage } from '../still-image';
 import { iconHelper } from '../ui/icon';
 
 interface IAvatar {
-  key?: string;
+  recyclingKey?: string;
   default?: boolean;
   src?: string;
   staticSrc?: string;
@@ -18,7 +18,7 @@ interface IAvatar {
 }
 
 const Avatar: React.FC<IAvatar> = ({
-  key,
+  recyclingKey,
   default: defaultAvatar,
   src,
   staticSrc,
@@ -46,7 +46,7 @@ const Avatar: React.FC<IAvatar> = ({
         borderRadius: size / 2,
       }}
       contentFit='contain'
-      recyclingKey={`avatar-${key}`}
+      recyclingKey={`avatar-${recyclingKey}`}
       aria-hidden={!description}
     />
   );

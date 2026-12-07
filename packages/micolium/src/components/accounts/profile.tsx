@@ -516,7 +516,7 @@ const Profile: React.FC<IProfile> = ({ id, ownAccount }) => {
             onPress={account.avatar_default ? undefined : handlePreviewAvatar}
           >
             <Avatar
-              key={account?.id}
+              recyclingKey={account?.id}
               default={account?.avatar_default}
               src={account?.avatar}
               staticSrc={account?.avatar_static}
