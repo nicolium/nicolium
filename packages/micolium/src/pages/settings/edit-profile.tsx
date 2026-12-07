@@ -1114,7 +1114,7 @@ const EditProfileScreen = ({
             <DropdownMenu
               fullWidth
               trigger={
-                <View
+                <Pressable
                   style={{
                     borderRadius: theme.shapes.corner.medium,
                     borderWidth: 1,
@@ -1133,7 +1133,7 @@ const EditProfileScreen = ({
                     }}
                     recyclingKey={typeof header === 'string' ? header : header?.uri}
                   />
-                </View>
+                </Pressable>
               }
               items={headerMenu}
               accessibilityLabel={intl.formatMessage(messages.headerMenu)}
