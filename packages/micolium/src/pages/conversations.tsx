@@ -115,7 +115,11 @@ const Conversation: React.FC<IConversation> = ({ conversation }) => {
           </View>
         )}
         {conversation.last_status && (
-          <Status id={conversation.last_status} style={{ paddingTop: 8 }} />
+          <Status
+            id={conversation.last_status}
+            style={{ paddingTop: 8 }}
+            backgroundColor={conversation.unread ? unreadBackgroundColor : undefined}
+          />
         )}
       </View>
     </TouchableRipple>

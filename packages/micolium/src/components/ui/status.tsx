@@ -34,6 +34,8 @@ interface IUIStatus {
   contentKey?: string;
   nyaize?: boolean;
   language?: string;
+  /** passed to CollapsibleContent */
+  backgroundColor?: string;
 }
 
 const UIStatus: React.FC<IUIStatus> = ({
@@ -59,6 +61,7 @@ const UIStatus: React.FC<IUIStatus> = ({
   contentKey,
   nyaize: shouldNyaize,
   language,
+  backgroundColor,
 }) => {
   const compactMode = useCompactMode();
   const theme = useTheme();
@@ -148,6 +151,7 @@ const UIStatus: React.FC<IUIStatus> = ({
                 maxHeight={textOnly ? 40 : compact ? 120 : undefined}
                 showExpand={!textOnly}
                 key={contentKey}
+                backgroundColor={backgroundColor}
               >
                 {statusBody}
               </CollapsibleContent>

@@ -9,12 +9,14 @@ interface ICollapsibleContent {
   maxHeight?: number;
   showExpand?: boolean;
   language?: string;
+  backgroundColor?: string;
 }
 
 const CollapsibleContent: React.FC<ICollapsibleContent> = ({
   children,
   maxHeight = 320,
   showExpand = true,
+  backgroundColor,
 }) => {
   const intl = useIntl();
   const { colors } = useTheme();
@@ -45,7 +47,7 @@ const CollapsibleContent: React.FC<ICollapsibleContent> = ({
       {children}
       {shouldCollapse && collapsed && (
         <LinearGradient
-          colors={[transparentBackground, colors.background]}
+          colors={[transparentBackground, backgroundColor ?? colors.background]}
           style={{
             justifyContent: 'flex-end',
             alignItems: 'center',

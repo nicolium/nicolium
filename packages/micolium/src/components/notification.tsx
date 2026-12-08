@@ -289,6 +289,7 @@ const Notification: React.FC<INotification> = (props) => {
           compact
           context='notifications'
           style={{ paddingHorizontal: 0, paddingVertical: 0 }}
+          backgroundColor={props.unread ? unreadBackgroundColor : undefined}
         />
       );
     }

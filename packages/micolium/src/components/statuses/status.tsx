@@ -149,6 +149,8 @@ interface IStatus {
   compact?: boolean;
   textOnly?: boolean;
   actions?: React.JSX.Element;
+  /** passed to CollapsibleContent */
+  backgroundColor?: string;
 }
 
 const Status: React.FC<IStatus> = ({
@@ -161,6 +163,7 @@ const Status: React.FC<IStatus> = ({
   withActions = true,
   style,
   actions,
+  backgroundColor,
   ...props
 }) => {
   const compactMode = useCompactMode();
@@ -377,6 +380,7 @@ const Status: React.FC<IStatus> = ({
       contentKey={status.id}
       nyaize={status.account.speak_as_cat}
       language={language}
+      backgroundColor={backgroundColor}
       {...props}
     />
   );
