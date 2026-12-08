@@ -423,7 +423,9 @@ const useMenuItems = (
     navigationItems.push({
       key: 'search',
       type: 'button',
-      label: intl.formatMessage(ownAccount ? messages.searchSelf : messages.search),
+      label: intl.formatMessage(ownAccount ? messages.searchSelf : messages.search, {
+        name: account.username,
+      }),
       appleIcon: 'magnifyingglass',
       androidIcon: 'ph_magnifying_glass',
       onPress: () =>
