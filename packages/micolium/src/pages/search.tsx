@@ -60,9 +60,7 @@ const AccountsResults: React.FC<ISearchResults> = ({ query }) => {
 
   const activeAccountsQuery = trimmedQuery ? accountsQuery : trendingAccountsQuery;
 
-  return activeAccountsQuery.isPending && activeAccountsQuery.isEnabled ? (
-    <LoadingIndicator />
-  ) : (
+  return (
     <FlashList
       ref={ref}
       contentContainerStyle={{ paddingBottom: bottomInset }}
@@ -88,9 +86,10 @@ const AccountsResults: React.FC<ISearchResults> = ({ query }) => {
           : undefined
       }
       onEndReachedThreshold={0.1}
-
       ListEmptyComponent={
-        !accountsQuery.isPending ? (
+        activeAccountsQuery.isEnabled && activeAccountsQuery.isPending ? (
+          <LoadingIndicator />
+        ) : accountsQuery.isEnabled ? (
           <EmptyMessage
             emptyMessageText={
               <FormattedMessage
@@ -122,9 +121,7 @@ const StatusesResults: React.FC<ISearchResults> = ({ query }) => {
 
   const activeStatusesQuery = trimmedQuery ? statusesQuery : trendingStatusesQuery;
 
-  return activeStatusesQuery.isEnabled && activeStatusesQuery.isPending ? (
-    <LoadingIndicator />
-  ) : (
+  return (
     <FlashList
       ref={ref}
       contentContainerStyle={{ paddingBottom: bottomInset }}
@@ -139,7 +136,9 @@ const StatusesResults: React.FC<ISearchResults> = ({ query }) => {
       }
       onEndReachedThreshold={0.1}
       ListEmptyComponent={
-        !statusesQuery.isPending ? (
+        activeStatusesQuery.isEnabled && activeStatusesQuery.isPending ? (
+          <LoadingIndicator />
+        ) : statusesQuery.isEnabled ? (
           <EmptyMessage
             emptyMessageText={
               <FormattedMessage
@@ -171,9 +170,7 @@ const HashtagsResults: React.FC<ISearchResults> = ({ query }) => {
 
   const activeHashtagsQuery = trimmedQuery ? hashtagsQuery : trendingHashtagsQuery;
 
-  return activeHashtagsQuery.isEnabled && activeHashtagsQuery.isPending ? (
-    <LoadingIndicator />
-  ) : (
+  return (
     <FlashList
       ref={ref}
       contentContainerStyle={{ paddingBottom: bottomInset }}
@@ -188,7 +185,9 @@ const HashtagsResults: React.FC<ISearchResults> = ({ query }) => {
       }
       onEndReachedThreshold={0.1}
       ListEmptyComponent={
-        !hashtagsQuery.isPending ? (
+        activeHashtagsQuery.isEnabled && activeHashtagsQuery.isPending ? (
+          <LoadingIndicator />
+        ) : hashtagsQuery.isEnabled ? (
           <EmptyMessage
             emptyMessageText={
               <FormattedMessage
