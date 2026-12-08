@@ -33,7 +33,7 @@ const Announcement: React.FC<IAnnouncement> = ({ announcement }) => {
   const skipTime = announcement.all_day;
 
   return (
-    <Card mode='outlined'>
+    <Card mode='outlined' contentStyle={{ paddingHorizontal: 0, paddingVertical: 0 }}>
       <Card.Content style={{ gap: 8 }}>
         <CollapsibleContent key={announcement.id}>
           <StyledHtml

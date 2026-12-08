@@ -636,7 +636,7 @@ const ComposeBody: React.FC<IComposeBody> = ({
         <ComposeReplyIndicator composeId={COMPOSE_ID} />
         <ComposeQuoteIndicator composeId={COMPOSE_ID} />
         {compose.approvalRequired && (
-          <Card mode='outlined'>
+          <Card mode='outlined' contentStyle={{ paddingHorizontal: 0, paddingVertical: 0 }}>
             <Text style={{ paddingHorizontal: 16, paddingVertical: 12 }}>
               {compose.quoteId ? (
                 <FormattedMessage

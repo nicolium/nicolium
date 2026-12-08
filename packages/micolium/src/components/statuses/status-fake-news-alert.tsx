@@ -12,7 +12,7 @@ interface IStatusFakeNewsAlert {
 
 const StatusFakeNewsAlert: React.FC<IStatusFakeNewsAlert> = ({ publishedAt }) => {
   return (
-    <Card mode='outlined'>
+    <Card mode='outlined' contentStyle={{ paddingHorizontal: 0, paddingVertical: 0 }}>
       <Card.Content style={{ gap: 4 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
           <Icon source={iconHelper(InfoIcon)} size={20} />

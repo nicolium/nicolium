@@ -21,7 +21,7 @@ const ComposeQuoteIndicator: React.FC<ICompose> = ({ composeId }) => {
   if (!status) return null;
 
   return (
-    <Card mode='outlined'>
+    <Card mode='outlined' contentStyle={{ paddingHorizontal: 0, paddingVertical: 0 }}>
       <View
         style={{
           flexDirection: 'row',

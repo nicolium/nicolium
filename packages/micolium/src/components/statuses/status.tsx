@@ -337,7 +337,7 @@ const Status: React.FC<IStatus> = ({
             )}
             {actualStatus.quote_id &&
               (props.compact ? (
-                <Card mode='outlined'>
+                <Card mode='outlined' contentStyle={{ paddingHorizontal: 0, paddingVertical: 0 }}>
                   <Card.Content style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                     <Icon source={iconHelper(QuotesIcon)} size={20} />
                     <Text>

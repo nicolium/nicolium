@@ -24,7 +24,11 @@ const CollectionNotification: React.FC<ICollectionNotification> = ({ collection 
         justifyContent: 'space-between',
       }}
     >
-      <Card mode='outlined' style={{ flex: 1 }}>
+      <Card
+        mode='outlined'
+        style={{ flex: 1 }}
+        contentStyle={{ paddingHorizontal: 0, paddingVertical: 0 }}
+      >
         <CollectionItem collection={collection} />
       </Card>
       {confirmRevoke && (

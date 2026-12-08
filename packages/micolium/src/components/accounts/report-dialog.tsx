@@ -254,7 +254,7 @@ const ReportDialog: React.FC<IReportDialog> = ({
           />
         </Text>
 
-        <Card mode='outlined'>
+        <Card mode='outlined' contentStyle={{ paddingHorizontal: 0, paddingVertical: 0 }}>
           {statusId ? (
             <Status id={statusId} compact withActions={false} textOnly />
           ) : (
@@ -270,7 +270,7 @@ const ReportDialog: React.FC<IReportDialog> = ({
                 defaultMessage='Reported collection'
               />
             </Text>
-            <Card mode='outlined'>
+            <Card mode='outlined' contentStyle={{ paddingHorizontal: 0, paddingVertical: 0 }}>
               <CollectionItem collection={collection} disabled />
             </Card>
           </View>
