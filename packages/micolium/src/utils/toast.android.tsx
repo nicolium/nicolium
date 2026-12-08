@@ -1,7 +1,9 @@
 import { Host, SnackbarHost, type SnackbarHostRef } from '@expo/ui/jetpack-compose';
 import React from 'react';
+import { View } from 'react-native';
 
 import { useContrastLevel } from '@/hooks/use-contrast-level';
+import { useToastsOpen, useUiStore } from '@/stores/ui';
 
 import type { ToastAction } from 'sonner-native';
 
@@ -9,16 +11,18 @@ const hostRef = React.createRef<SnackbarHostRef>();
 
 const ToastRoot = () => {
   const contrastLevel = useContrastLevel();
+  const toastsOpen = useToastsOpen();
 
   return (
-    <Host
-      matchContents={{ vertical: true }}
-      pointerEvents='box-none'
-      style={{ position: 'absolute', left: 16, right: 16, bottom: 80 }}
-      contrastLevel={contrastLevel}
-    >
-      <SnackbarHost ref={hostRef} />
-    </Host>
+    <View pointerEvents={toastsOpen ? 'box-none' : 'none'}>
+      <Host
+        matchContents={{ vertical: true }}
+        style={{ position: 'absolute', left: 16, right: 16, bottom: 80 }}
+        contrastLevel={contrastLevel}
+      >
+        <SnackbarHost ref={hostRef} />
+      </Host>
+    </View>
   );
 };
 
@@ -33,6 +37,8 @@ const toast: ((message: string, data?: ToastData | undefined) => void) & {
   warning: (message: string, data?: ToastData) => void;
   dismiss: (id?: string | number) => void;
 } = (message, data) => {
+  useUiStore.getState().actions.onToastOpen();
+
   hostRef.current
     ?.showSnackbar({
       message,
@@ -41,6 +47,9 @@ const toast: ((message: string, data?: ToastData | undefined) => void) & {
     })
     .then((result) => {
       if (result === 'actionPerformed') data?.action?.onClick?.();
+    })
+    .finally(() => {
+      useUiStore.getState().actions.onToastClose();
     });
 };
 

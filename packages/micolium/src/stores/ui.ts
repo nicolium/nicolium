@@ -27,6 +27,7 @@ type State = {
   interactAs: InteractAsState | null;
   emojiPicker: EmojiPickerState | null;
   mediaViewer: MediaViewerState | null;
+  toastsOpen: number;
   actions: {
     openAccountSwitcher: () => void;
     closeAccountSwitcher: () => void;
@@ -44,6 +45,8 @@ type State = {
     closeEmojiPicker: () => void;
     openMediaViewer: (media: Array<MediaAttachment>, index?: number, statusId?: string) => void;
     closeMediaViewer: () => void;
+    onToastOpen: () => void;
+    onToastClose: () => void;
   };
 };
 
@@ -53,6 +56,7 @@ const useUiStore = create<State>((set) => ({
   interactAs: null,
   emojiPicker: null,
   mediaViewer: null,
+  toastsOpen: 0,
   actions: {
     openAccountSwitcher: () => {
       set({ isAccountSwitcherOpen: true });
@@ -89,6 +93,8 @@ const useUiStore = create<State>((set) => ({
     closeMediaViewer: () => {
       set({ mediaViewer: null });
     },
+    onToastOpen: () => set((state) => ({ toastsOpen: state.toastsOpen + 1 })),
+    onToastClose: () => set((state) => ({ toastsOpen: state.toastsOpen - 1 })),
   },
 }));
 
@@ -98,6 +104,7 @@ const useIsComposeOpen = () => useUiStore((state) => state.isComposeOpen);
 const useInteractAs = () => useUiStore((state) => state.interactAs);
 const useEmojiPicker = () => useUiStore((state) => state.emojiPicker);
 const useMediaViewer = () => useUiStore((state) => state.mediaViewer);
+const useToastsOpen = () => useUiStore((state) => state.toastsOpen);
 
 export {
   useUiStore,
@@ -107,4 +114,5 @@ export {
   useInteractAs,
   useEmojiPicker,
   useMediaViewer,
+  useToastsOpen,
 };
