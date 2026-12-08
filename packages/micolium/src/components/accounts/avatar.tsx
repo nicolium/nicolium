@@ -38,7 +38,7 @@ const Avatar: React.FC<IAvatar> = ({
   }
 
   if ((!src || defaultAvatar) && label) {
-    return <PaperAvatar.Text size={80} label={label.slice(0, 2)} style={style} aria-hidden />;
+    return <PaperAvatar.Text size={size} label={label.slice(0, 2)} style={style} aria-hidden />;
   }
 
   const image = (
