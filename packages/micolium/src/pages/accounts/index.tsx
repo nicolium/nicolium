@@ -215,6 +215,8 @@ const AccountSearchScreen = ({
 }: NativeStackScreenProps<AccountStackParams, 'search'>) => {
   const intl = useIntl();
   const { colors } = useTheme();
+  const colorScheme = useColorScheme();
+  const blackTheme = useSetting('appearance.black');
 
   const [enteredQuery, setEnteredQuery] = React.useState('');
   const debouncedQuery = useDebounce(enteredQuery, 300);
@@ -222,10 +224,17 @@ const AccountSearchScreen = ({
   return (
     <>
       <View
-        style={{
-          backgroundColor: colors.surfaceContainer,
-          paddingBottom: 8,
-        }}
+        style={[
+          {
+            backgroundColor: colors.surfaceContainer,
+            paddingBottom: 8,
+          },
+          colorScheme === 'dark' &&
+            blackTheme && {
+              borderBottomWidth: 1,
+              borderBottomColor: colors.surfaceContainerHighest,
+            },
+        ]}
       >
         <Searchbar
           placeholder={intl.formatMessage(messages.searchPlaceholder)}
