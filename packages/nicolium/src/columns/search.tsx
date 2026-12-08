@@ -168,8 +168,8 @@ const SearchColumn: React.FC<ISearchColumn> = ({ type, query, accountId }) => {
         return (
           <div className='empty-column-indicator'>
             <FormattedMessage
-              id='empty_column.search.statuses'
-              defaultMessage='There are no posts results for "{term}"'
+              id='empty_column.search.hashtags'
+              defaultMessage='There are no tags results for "{term}"'
               values={{ term: query }}
             />
           </div>

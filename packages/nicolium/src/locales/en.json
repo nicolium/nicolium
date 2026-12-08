@@ -1568,6 +1568,7 @@
   "empty_column.rss_feed_subscriptions": "You haven’t subscribed to any RSS feeds yet.",
   "empty_column.scheduled_statuses": "You don’t have any scheduled posts yet. When you add one, it will show up here.",
   "empty_column.search.accounts": "There are no people results for \"{term}\"",
+  "empty_column.search.hashtags": "There are no tags results for \"{term}\"",
   "empty_column.search.statuses": "There are no posts results for \"{term}\"",
   "empty_column.wrenched": "There is nothing here! 🔧 a public post to fill it up",
   "event.banner": "Event banner",
