@@ -20,6 +20,8 @@
   "account.remove_from_followers": "Remove this follower",
   "account.report": "לדווח על @{name}",
   "account.requested_small": "מחכה לאישור",
+  "account.search": "Search from @{name}",
+  "account.search_self": "Search your posts",
   "account.share": "לשתף את הפרופיל של @{name}",
   "account.unblock": "הסרת חסימה מעל @{name}",
   "account.unblock_domain": "הסר חסימה מקהילת {domain}",

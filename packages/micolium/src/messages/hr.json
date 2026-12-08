@@ -20,6 +20,8 @@
   "account.remove_from_followers": "Ukloni pratioca",
   "account.report": "Prijavi @{name}",
   "account.requested_small": "Čeka odobrenje",
+  "account.search": "Traži od @{name}",
+  "account.search_self": "Pretražite svoje postove",
   "account.share": "Podijelite profil @{name}",
   "account.unblock": "Deblokiraj @{name}",
   "account.unblock_domain": "Poništi sakrivanje {domain}",

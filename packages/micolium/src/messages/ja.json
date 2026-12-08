@@ -20,6 +20,8 @@
   "account.remove_from_followers": "フォロワーから外す",
   "account.report": "@{name}さんを通報",
   "account.requested_small": "承認待ち",
+  "account.search": "@{name}さんを検索",
+  "account.search_self": "自分の投稿を検索",
   "account.share": "@{name}さんのプロフィールを共有する",
   "account.unblock": "@{name}さんのブロックを解除",
   "account.unblock_domain": "{domain}の非表示を解除",

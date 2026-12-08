@@ -23,6 +23,8 @@
   "account.remove_from_followers": "Удалить этого подписчика",
   "account.report": "Пожаловаться на @{name}",
   "account.requested_small": "Подписка запрошена",
+  "account.search": "Поиск по @{name}",
+  "account.search_self": "Поиск своих постов",
   "account.share": "Поделиться профилем @{name}",
   "account.unblock": "Разблокировать @{name}",
   "account.unblock_domain": "Разблокировать {domain}",

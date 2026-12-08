@@ -23,6 +23,8 @@
   "account.remove_from_followers": "Rimuovi questo Follower",
   "account.report": "Segnala @{name}",
   "account.requested_small": "In approvazione",
+  "account.search": "Cerca da @{name}",
+  "account.search_self": "Cerca tra le tue pubblicazioni",
   "account.share": "Condividi il profilo di @{name}",
   "account.unblock": "Sblocca @{name}",
   "account.unblock_domain": "Non nascondere {domain}",

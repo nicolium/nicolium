@@ -16,6 +16,8 @@
   "account.posts": "Příspěvky",
   "account.report": "Nahlásit uživatele @{name}",
   "account.requested_small": "Čeká na schválení",
+  "account.search": "Hledat příspěvky od @{name}",
+  "account.search_self": "Hledat vlastní příspěvky",
   "account.share": "Sdílet profil @{name}",
   "account.unblock": "Odblokovat uživatele @{name}",
   "account.unblock_domain": "Odkrýt doménu {domain}",

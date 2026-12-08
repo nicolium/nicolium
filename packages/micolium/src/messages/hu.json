@@ -19,6 +19,8 @@
   "account.remove_from_followers": "Remove this follower",
   "account.report": "@{name} jelentése",
   "account.requested_small": "Awaiting approval",
+  "account.search": "Search from @{name}",
+  "account.search_self": "Search your posts",
   "account.share": "@{name} profiljának megosztása",
   "account.unblock": "@{name} letiltásának feloldása",
   "account.unblock_domain": "{domain} elrejtésének feloldása",

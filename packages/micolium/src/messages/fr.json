@@ -25,6 +25,8 @@
   "account.report": "Signaler @{name}",
   "account.request_follow": "Demander à suivre",
   "account.requested_small": "En attente d’approbation",
+  "account.search": "Recherche depuis @{name}",
+  "account.search_self": "Chercher dans vos publications",
   "account.share": "Partager le profil de @{name}",
   "account.statuses_count": "{count, plural, one {# publication} other {# publications}}",
   "account.subscribers.empty": "Personne ne s’est encore abonné à ce compte.",

@@ -24,6 +24,8 @@
   "account.remove_from_followers": "移除此关注者",
   "account.report": "举报 @{name}",
   "account.requested_small": "等待批准",
+  "account.search": "在 @{name} 的内容中搜索",
+  "account.search_self": "搜索您的帖文",
   "account.share": "分享 @{name} 的个人资料",
   "account.statuses_count": "# 篇帖文",
   "account.subscribers.empty": "还没有人订阅此用户。",

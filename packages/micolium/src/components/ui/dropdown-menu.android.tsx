@@ -16,8 +16,9 @@ import { useTheme } from '@mkljczk/react-native-paper';
 import React from 'react';
 import { View } from 'react-native';
 
-import type { DropdownMenuItem } from './dropdown-menu';
 import { useContrastLevel } from '@/hooks/use-contrast-level';
+
+import type { DropdownMenuItem } from './dropdown-menu';
 
 const jetpackItemContent = (item: DropdownMenuItem) => (
   <>

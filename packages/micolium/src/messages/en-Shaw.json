@@ -19,6 +19,8 @@
   "account.remove_from_followers": "Remove this follower",
   "account.report": "𐑮𐑦𐑐𐑹𐑑 @{name}",
   "account.requested_small": "𐑩𐑢𐑱𐑑𐑦𐑙 𐑩𐑐𐑮𐑵𐑝𐑩𐑤",
+  "account.search": "Search from @{name}",
+  "account.search_self": "Search your posts",
   "account.share": "𐑖𐑺 @{name}'s 𐑐𐑮𐑴𐑓𐑲𐑤",
   "account.unblock": "𐑳𐑯𐑚𐑤𐑪𐑒 @{name}",
   "account.unblock_domain": "𐑳𐑯𐑣𐑲𐑛 {domain}",

@@ -20,6 +20,8 @@
   "account.remove_from_followers": "Hapus pengikut ini",
   "account.report": "Laporkan @{name}",
   "account.requested_small": "Menunggu persetujuan",
+  "account.search": "Cari dari @{name}",
+  "account.search_self": "Telusuri postingan Anda",
   "account.share": "Bagikan profil @{name}",
   "account.unblock": "Buka blokir @{name}",
   "account.unblock_domain": "Tampilkan {domain}",

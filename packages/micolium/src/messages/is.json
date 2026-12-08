@@ -19,6 +19,8 @@
   "account.remove_from_followers": "Remove this follower",
   "account.report": "Kæra @{name}",
   "account.requested_small": "Bíður eftir samþykki",
+  "account.search": "Search from @{name}",
+  "account.search_self": "Search your posts",
   "account.share": "Deila notandasniði fyrir @{name}",
   "account.unblock": "Aflétta útilokun af @{name}",
   "account.unblock_domain": "Aflétta útilokun lénsins {domain}",

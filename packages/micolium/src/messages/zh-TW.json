@@ -20,6 +20,8 @@
   "account.remove_from_followers": "移除此追隨者",
   "account.report": "檢舉 @{name}",
   "account.requested_small": "等待核准",
+  "account.search": "搜尋關於 @{name} 的內容",
+  "account.search_self": "搜尋你的貼文",
   "account.share": "分享 @{name} 的個人檔案",
   "account.unblock": "取消封鎖 @{name}",
   "account.unblock_domain": "取消隱藏 {domain}",

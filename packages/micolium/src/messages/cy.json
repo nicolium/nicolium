@@ -17,6 +17,7 @@
   "account.posts": "Negeseuon",
   "account.remove_from_followers": "Tynnu'r dilynwr hwn",
   "account.report": "Adrodd @{name}",
+  "account.search_self": "Chwilio eich negeseuon",
   "account.share": "Rhannu proffil @{name}",
   "account.unblock": "Dadrwystro @{name}",
   "account.unblock_domain": "Dadguddio {domain}",

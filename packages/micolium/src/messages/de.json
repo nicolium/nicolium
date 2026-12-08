@@ -26,6 +26,8 @@
   "account.request_follow": "Folgeanfrage senden",
   "account.requested_follow": "Hat angefragt dir zu folgen",
   "account.requested_small": "Warte auf Bestätigung",
+  "account.search": "Suche von @{name}",
+  "account.search_self": "Durchsuchen deine Beiträge",
   "account.share": "Profil von @{name} teilen",
   "account.statuses_count": "{count, plural, one {# Beitrag} other {# Beiträge}}",
   "account.subscribers.empty": "Dieser Nutzer hat noch keine Abonnenten.",

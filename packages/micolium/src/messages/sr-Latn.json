@@ -19,6 +19,8 @@
   "account.remove_from_followers": "Remove this follower",
   "account.report": "Prijavi @{name}",
   "account.requested_small": "Awaiting approval",
+  "account.search": "Search from @{name}",
+  "account.search_self": "Search your posts",
   "account.share": "Podeli profil korisnika @{name}",
   "account.unblock": "Odblokiraj korisnika @{name}",
   "account.unblock_domain": "Odblokiraj domen {domain}",

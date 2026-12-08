@@ -19,6 +19,8 @@
   "account.remove_from_followers": "Remove this follower",
   "account.report": "گزارش @{name}",
   "account.requested_small": "Awaiting approval",
+  "account.search": "Search from @{name}",
+  "account.search_self": "Search your posts",
   "account.share": "هم‌رسانی نمایهٔ @{name}",
   "account.unblock": "رفع انسداد @{name}",
   "account.unblock_domain": "رفع پنهان‌سازی از {domain}",

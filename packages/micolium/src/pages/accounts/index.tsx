@@ -1,4 +1,4 @@
-import { Appbar, Text, useTheme } from '@mkljczk/react-native-paper';
+import { Appbar, Searchbar, Text, useTheme } from '@mkljczk/react-native-paper';
 import {
   createNativeStackNavigator,
   type NativeStackHeaderProps,
@@ -13,12 +13,15 @@ import { Profile } from '@/components/accounts/profile';
 import { StatusesList } from '@/components/statuses/statuses-list';
 import { CornerInset } from '@/components/ui/corner-inset';
 import { HeaderBackButton } from '@/components/ui/header-icon-button';
+import { useDebounce } from '@/hooks/use-debounce';
 import { useFollowers, useFollowing, useSubscribers } from '@/queries/account-lists/use-follows';
 import { useAccount } from '@/queries/accounts/use-account';
 import { useCredentialAccountId } from '@/queries/accounts/use-account-credentials';
 import { useCollection } from '@/queries/accounts/use-collections';
 import { useFavourites } from '@/queries/status-lists/use-favourites';
 import { useSetting } from '@/stores/settings';
+
+import { StatusesResults } from '../search';
 
 import { AccountCollectionScreen } from './collection';
 
@@ -31,6 +34,8 @@ const messages = defineMessages({
   subscribersHeader: { id: 'column.subscribers', defaultMessage: 'Subscribers' },
   favouritesHeader: { id: 'column.favourited_statuses', defaultMessage: 'Liked posts' },
   collectionHeader: { id: 'column.collection', defaultMessage: 'Collection' },
+  searchHeader: { id: 'account.search', defaultMessage: 'Search from @{name}' },
+  searchPlaceholder: { id: 'search.placeholder.short', defaultMessage: 'Search' },
 });
 
 const AccountsHeader = ({ navigation, route, back }: NativeStackHeaderProps) => {
@@ -41,7 +46,6 @@ const AccountsHeader = ({ navigation, route, back }: NativeStackHeaderProps) => 
   const id = (route.params as AccountStackParams['view'] | undefined)?.id;
   const { data: account } = useAccount(route.name === 'collection' ? undefined : id);
   const { data: collection } = useCollection(route.name === 'collection' ? id : undefined);
-  const { data: collectionAccount } = useAccount(collection?.account_id);
 
   let title: string | Array<React.ReactNode>;
   let subtitle: string | undefined;
@@ -65,6 +69,9 @@ const AccountsHeader = ({ navigation, route, back }: NativeStackHeaderProps) => 
     case 'collection':
       title = collection?.name ?? intl.formatMessage(messages.collectionHeader);
       break;
+    case 'search':
+      title = intl.formatMessage(messages.searchHeader, { name: account?.acct });
+      break;
     default:
       title = '';
   }
@@ -74,7 +81,8 @@ const AccountsHeader = ({ navigation, route, back }: NativeStackHeaderProps) => 
       mode='small'
       backgroundColor={colors.surfaceContainer}
       style={[
-        colorScheme === 'dark' &&
+        route.name !== 'search' &&
+          colorScheme === 'dark' &&
           blackTheme && {
             borderBottomWidth: 1,
             borderBottomColor: colors.surfaceContainerHighest,
@@ -200,6 +208,36 @@ const AccountFavouritesScreen = ({
   );
 };
 
+const AccountSearchScreen = ({
+  route: {
+    params: { id },
+  },
+}: NativeStackScreenProps<AccountStackParams, 'search'>) => {
+  const intl = useIntl();
+  const { colors } = useTheme();
+
+  const [enteredQuery, setEnteredQuery] = React.useState('');
+  const debouncedQuery = useDebounce(enteredQuery, 300);
+
+  return (
+    <>
+      <View
+        style={{
+          backgroundColor: colors.surfaceContainer,
+          paddingBottom: 8,
+        }}
+      >
+        <Searchbar
+          placeholder={intl.formatMessage(messages.searchPlaceholder)}
+          value={enteredQuery}
+          onChangeText={setEnteredQuery}
+        />
+      </View>
+      <StatusesResults query={debouncedQuery} accountId={id} />
+    </>
+  );
+};
+
 const AccountsStack = createNativeStackNavigator<AccountStackParams>();
 
 const AccountsStackScreen = (_: StaticScreenProps<NavigatorScreenParams<AccountStackParams>>) => {
@@ -215,6 +253,7 @@ const AccountsStackScreen = (_: StaticScreenProps<NavigatorScreenParams<AccountS
       <AccountsStack.Screen name='subscribers' component={AccountSubscribersScreen} />
       <AccountsStack.Screen name='favourites' component={AccountFavouritesScreen} />
       <AccountsStack.Screen name='collection' component={AccountCollectionScreen} />
+      <AccountsStack.Screen name='search' component={AccountSearchScreen} />
     </AccountsStack.Navigator>
   );
 };

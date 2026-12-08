@@ -19,6 +19,8 @@
   "account.remove_from_followers": "Remove this follower",
   "account.report": "Rapporter @{name}",
   "account.requested_small": "Awaiting approval",
+  "account.search": "Search from @{name}",
+  "account.search_self": "Search your posts",
   "account.share": "Del @{name} sin profil",
   "account.unblock": "Avblokker @{name}",
   "account.unblock_domain": "Vis {domain}",

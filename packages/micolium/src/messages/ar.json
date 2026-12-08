@@ -20,6 +20,8 @@
   "account.remove_from_followers": "حذف هذا المتابع",
   "account.report": "ابلِغ عن @{name}",
   "account.requested_small": "في انتظار الموافقة",
+  "account.search": "البحث في منشورات @{name}",
+  "account.search_self": "البحث في منشوراتك",
   "account.share": "مشاركة حساب @{name}",
   "account.unblock": "إلغاء حظر @{name}",
   "account.unblock_domain": "إلغاء إخفاء {domain}",

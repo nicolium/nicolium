@@ -19,6 +19,8 @@
   "account.remove_from_followers": "Remove this follower",
   "account.report": "Ziņot par lietotāju @{name}",
   "account.requested_small": "Awaiting approval",
+  "account.search": "Search from @{name}",
+  "account.search_self": "Search your posts",
   "account.share": "Dalīties ar lietotāja @{name}'s profilu",
   "account.unblock": "Atbloķēt lietotāju @{name}",
   "account.unblock_domain": "Atbloķēt domēnu {domain}",

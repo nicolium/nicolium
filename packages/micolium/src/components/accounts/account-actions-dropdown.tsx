@@ -45,6 +45,8 @@ const messages = defineMessages({
   copy: { id: 'account.copy.short', defaultMessage: 'Copy link' },
   openInBrowser: { id: 'account.open_in_browser.short', defaultMessage: 'Open in browser' },
   share: { id: 'account.share', defaultMessage: 'Share profile' },
+  search: { id: 'account.search', defaultMessage: 'Search from @{name}' },
+  searchSelf: { id: 'account.search_self', defaultMessage: 'Search your posts' },
   favourites: { id: 'column.favourites', defaultMessage: 'Likes' },
   followRequests: { id: 'column.follow_requests', defaultMessage: 'Follow requests' },
   mention: { id: 'account.mention', defaultMessage: 'Mention' },
@@ -416,6 +418,18 @@ const useMenuItems = (
   }
 
   const navigationItems: Array<DropdownMenuItem> = [];
+
+  if (features.searchFromAccount) {
+    navigationItems.push({
+      key: 'search',
+      type: 'button',
+      label: intl.formatMessage(ownAccount ? messages.searchSelf : messages.search),
+      appleIcon: 'magnifyingglass',
+      androidIcon: 'ph_magnifying_glass',
+      onPress: () =>
+        navigation.navigate('accounts', { screen: 'search', params: { id: account.id } }),
+    });
+  }
 
   if (ownAccount || (features.publicFavourites && !account.hide_favorites)) {
     navigationItems.push({

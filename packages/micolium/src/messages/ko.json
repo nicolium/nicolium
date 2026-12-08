@@ -19,6 +19,8 @@
   "account.remove_from_followers": "Remove this follower",
   "account.report": "@{name} 신고",
   "account.requested_small": "Awaiting approval",
+  "account.search": "Search from @{name}",
+  "account.search_self": "Search your posts",
   "account.share": "@{name}의 프로파일 공유",
   "account.unblock": "차단 해제",
   "account.unblock_domain": "{domain} 숨김 해제",

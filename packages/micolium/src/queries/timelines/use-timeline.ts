@@ -55,7 +55,7 @@ const useTimeline = (
   useTimelineStream(streamConfig?.stream ?? '', streamConfig?.params, !!streamConfig?.stream);
 
   const fetcherRef = useRef(fetcher);
-  
+
   useEffect(() => {
     fetcherRef.current = fetcher;
   }, [fetcher]);

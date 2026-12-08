@@ -93,6 +93,7 @@ type AccountStackParams = {
   subscribers: { id: string };
   favourites: { id: string };
   collection: { id: string };
+  search: { id: string };
 };
 type BookmarksStackParams = {
   all: undefined;

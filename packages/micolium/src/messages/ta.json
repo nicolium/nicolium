@@ -23,6 +23,8 @@
   "account.remove_from_followers": "இந்த பின்தொடர்பவரை அகற்று",
   "account.report": "அறிக்கை {{name}",
   "account.requested_small": "கோரப்பட்டதைப் பின்தொடரவும்",
+  "account.search": "{{பெயர் இருந்து இலிருந்து தேடுங்கள்",
+  "account.search_self": "உங்கள் இடுகைகளைத் தேடுங்கள்",
   "account.share": "பங்கிடு @{name}'s மனித முகத்தின்",
   "account.unblock": "விடுவி @{name}",
   "account.unblock_domain": "காண்பி {domain}",

@@ -23,6 +23,8 @@
   "account.remove_from_followers": "Премахване на този последовател",
   "account.report": "Докладване на @{name}",
   "account.requested_small": "Заявено следване",
+  "account.search": "Търсене от @{name}",
+  "account.search_self": "Търсене на ваши публикации",
   "account.share": "Споделяне на профила на @{name}",
   "account.unblock": "Отблокиране на @{name}",
   "account.unblock_domain": "Разкриване на {domain}",

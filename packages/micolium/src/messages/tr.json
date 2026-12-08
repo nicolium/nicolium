@@ -20,6 +20,8 @@
   "account.remove_from_followers": "Bu takipçiyi kaldır",
   "account.report": "@{name} adlı hesabı bildir",
   "account.requested_small": "Onay bekleniyor",
+  "account.search": "@{name} içerisinde ara",
+  "account.search_self": "Gönderileriniz içerisinde ara",
   "account.share": "@{name} kullanıcısının profilini paylaş",
   "account.unblock": "@{name} adlı hesabın engelini kaldır",
   "account.unblock_domain": "{domain} alan adını gizleme",

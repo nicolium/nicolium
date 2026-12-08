@@ -24,6 +24,8 @@
   "account.remove_from_followers": "Usuń tego obserwującego",
   "account.report": "Zgłoś @{name}",
   "account.requested_small": "Oczekująca prośba",
+  "account.search": "Szukaj wpisów @{name}",
+  "account.search_self": "Szukaj własnych wpisów",
   "account.share": "Udostępnij profil @{name}",
   "account.statuses_count": "{count, plural, one {# wpis} few {# wpisy} other {# wpisów}}",
   "account.subscribers.empty": "Nikt jeszcze nie subskrybuje tego użytkownika.",

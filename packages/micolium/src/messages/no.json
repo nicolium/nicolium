@@ -19,6 +19,8 @@
   "account.remove_from_followers": "Fjern denne følgeren",
   "account.report": "Rapporter @{name}",
   "account.requested_small": "Venter på godkjennelse",
+  "account.search": "Søk fra @{name}",
+  "account.search_self": "Søk i dine innlegg",
   "account.share": "Del @{name}'s profil",
   "account.unblock": "Avblokker @{name}",
   "account.unblock_domain": "Vis {domain}",

@@ -20,6 +20,8 @@
   "account.remove_from_followers": "Quitar este seguidor",
   "account.report": "Reportar a @{name}",
   "account.requested_small": "En espera de aprobación",
+  "account.search": "Buscar en base a @{name}",
+  "account.search_self": "Busca en tus entradas",
   "account.share": "Compartir el perfil de @{name}",
   "account.unblock": "Desbloquear a @{name}",
   "account.unblock_domain": "Mostrar en {domain}",

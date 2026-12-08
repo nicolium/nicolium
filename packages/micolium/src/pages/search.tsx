@@ -45,6 +45,7 @@ const messages = defineMessages({
 
 interface ISearchResults {
   query: string;
+  accountId?: string;
 }
 
 const AccountsResults: React.FC<ISearchResults> = ({ query }) => {
@@ -108,7 +109,7 @@ const AccountsResults: React.FC<ISearchResults> = ({ query }) => {
   );
 };
 
-const StatusesResults: React.FC<ISearchResults> = ({ query }) => {
+const StatusesResults: React.FC<ISearchResults> = ({ query, accountId }) => {
   const ref = React.useRef<FlashListRef<string>>(null);
   useScrollToTop(ref);
   const { bottom: bottomInset } = useSafeAreaInsets();
@@ -116,8 +117,8 @@ const StatusesResults: React.FC<ISearchResults> = ({ query }) => {
 
   const trimmedQuery = query.trim() || '';
 
-  const statusesQuery = useSearchStatuses(trimmedQuery);
-  const trendingStatusesQuery = useTrendingStatuses(!trimmedQuery);
+  const statusesQuery = useSearchStatuses(trimmedQuery, { account_id: accountId });
+  const trendingStatusesQuery = useTrendingStatuses(!accountId && !trimmedQuery);
 
   const activeStatusesQuery = trimmedQuery ? statusesQuery : trendingStatusesQuery;
 
@@ -325,4 +326,4 @@ const SearchScreen = ({ route, navigation }: BottomTabScreenProps<TabsParams, 's
   );
 };
 
-export { SearchScreen };
+export { SearchScreen, StatusesResults };

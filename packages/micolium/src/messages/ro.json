@@ -19,6 +19,8 @@
   "account.remove_from_followers": "Remove this follower",
   "account.report": "Raportează @{name}",
   "account.requested_small": "Awaiting approval",
+  "account.search": "Search from @{name}",
+  "account.search_self": "Search your posts",
   "account.share": "Distribuie profilul lui @{name}",
   "account.unblock": "Deblochează @{name}",
   "account.unblock_domain": "Arată {domain}",
