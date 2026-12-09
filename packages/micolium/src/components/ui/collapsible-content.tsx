@@ -16,7 +16,7 @@ const CollapsibleContent: React.FC<ICollapsibleContent> = ({
   children,
   maxHeight = 320,
   showExpand = true,
-  backgroundColor,
+  backgroundColor: customBackground,
 }) => {
   const intl = useIntl();
   const { colors } = useTheme();
@@ -31,10 +31,11 @@ const CollapsibleContent: React.FC<ICollapsibleContent> = ({
     setShouldCollapse(containerNode.current.clientHeight > maxHeight + 80);
   }, [containerNode]);
 
-  const transparentBackground =
-    colors.background.toString().length === 7
-      ? colors.background.toString() + '00'
-      : colors.background.toString().slice(0, -2) + '0)';
+  const backgroundColor = customBackground ?? colors.background;
+
+  const transparentBackground = backgroundColor.toString().startsWith('#')
+    ? backgroundColor.toString().slice(0, 7) + '00'
+    : backgroundColor.toString().slice(0, -2) + '0)';
 
   return (
     <View
@@ -47,7 +48,7 @@ const CollapsibleContent: React.FC<ICollapsibleContent> = ({
       {children}
       {shouldCollapse && collapsed && (
         <LinearGradient
-          colors={[transparentBackground, backgroundColor ?? colors.background]}
+          colors={[transparentBackground, backgroundColor]}
           style={{
             justifyContent: 'flex-end',
             alignItems: 'center',
