@@ -1138,6 +1138,7 @@ const getFeatures = (instance: Instance) => {
       v.software === MASTODON && gte(v.version, '4.3.0'),
       v.software === MITRA && gt(v.version, '5.7.1'),
       v.software === WAFRN,
+      instance.api_versions['multifetch.pleroma.pl-api'] >= 1,
     ]),
 
     // probably there's more to add, sadly `/.well-known/oauth-authorization-server` is not widely implemented
@@ -1342,6 +1343,7 @@ const getFeatures = (instance: Instance) => {
       v.software === ICESHRIMP_NET,
       v.software === MASTODON && gte(v.version, '4.2.0'),
       v.software === NEODB,
+      v.software === PLEROMA && gte(v.version, '2.10.1'),
       v.software === TAKAHE && gte(v.version, '0.12.0'),
     ]),
 
