@@ -26,6 +26,7 @@ If you want to use Nicolium on your server, follow the installation instructions
 The repository hosts Nicolium, but also libraries related to the project. Currently, this includes:
 - [Nicolium](./packages/nicolium/) itself — a social networking client app (formerly called pl-fe)
 - [pl-api](./packages/pl-api) — a library for interacting with Mastodon API-compatible servers, focused on support for projects extending the official Mastodon API. It is used by Nicolium.
+- [micolium](./packages/micolium/) — a React Native port of Nicolium.
 - [pl-hooks](./packages/pl-hooks) — a library including hooks for integrating with Mastodon API, based on `pl-api` and TanStack Query. It is intended to be used within Nicolium. Work  in progress.
 
 ## Contributing
