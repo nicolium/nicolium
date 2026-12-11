@@ -489,6 +489,7 @@ const settings = (client: PlApiBaseClient) => ({
           settings: coerceObject({
             enabled: v.boolean(),
             totp: v.boolean(),
+            webauthn: v.fallback(v.boolean(), false),
           }),
         }),
         response,
@@ -587,7 +588,7 @@ const settings = (client: PlApiBaseClient) => ({
     /**
      * Requires features{@link Features.manageMfa}.
      */
-    disableMfa: async (method: 'totp', password: string) => {
+    disableMfa: async (method: 'totp' | 'webauthn', password: string) => {
       let response;
 
       switch (client.features.version.software) {
@@ -603,6 +604,73 @@ const settings = (client: PlApiBaseClient) => ({
             body: { password },
           });
       }
+
+      if (response.json?.error) throw response.json.error;
+
+      return response.json;
+    },
+
+    /**
+     * Requires features{@link Features.manageMfaWebauthn}.
+     */
+    getWebauthnSetup: async () => {
+      const response = await client.request('/api/pleroma/accounts/mfa/setup/webauthn');
+
+      return v.parse(
+        v.object({
+          options: v.record(v.string(), v.any()),
+        }),
+        response.json,
+      );
+    },
+
+    /**
+     * Requires features{@link Features.manageMfaWebauthn}.
+     */
+    confirmWebauthnSetup: async (credential: unknown, password: string, name?: string) => {
+      const response = await client.request<EmptyObject>(
+        '/api/pleroma/accounts/mfa/confirm/webauthn',
+        {
+          method: 'POST',
+          body: { credential, password, name },
+        },
+      );
+
+      if (response.json?.error) throw response.json.error;
+
+      return response.json;
+    },
+
+    /**
+     * Requires features{@link Features.manageMfaWebauthn}.
+     */
+    getWebauthnCredentials: async () => {
+      const response = await client.request('/api/pleroma/accounts/mfa/webauthn/credentials');
+
+      return v.parse(
+        v.object({
+          credentials: filteredArray(
+            v.object({
+              id: v.string(),
+              name: v.fallback(v.string(), ''),
+            }),
+          ),
+        }),
+        response.json,
+      ).credentials;
+    },
+
+    /**
+     * Requires features{@link Features.manageMfaWebauthn}.
+     */
+    deleteWebauthnCredential: async (id: string, password: string) => {
+      const response = await client.request<EmptyObject>(
+        `/api/pleroma/accounts/mfa/webauthn/credentials/${id}`,
+        {
+          method: 'DELETE',
+          body: { password },
+        },
+      );
 
       if (response.json?.error) throw response.json.error;
 

@@ -395,6 +395,10 @@ const settings = {
   mfa: key<
     Awaited<ReturnType<InstanceType<typeof PlApiClient>['settings']['mfa']['getMfaSettings']>>
   >()('settings', 'mfa'),
+  webauthnCredentials: key<Array<{ id: string; name: string }>>()(
+    'settings',
+    'webauthnCredentials',
+  ),
   backups: key<Array<Backup>>()('settings', 'backups'),
   accountAliases: key<Array<string>>()('settings', 'accountAliases'),
   domainBlocks: key<InfiniteData<PaginatedResponse<string>>>()('settings', 'domainBlocks'),

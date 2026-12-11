@@ -1084,7 +1084,25 @@ export const settingsAccountRoute = createRoute({
 export const settingsMfaRoute = createRoute({
   getParentRoute: () => instanceLayouts.settings,
   path: '/settings/mfa',
-  component: lazy(() => import('@/pages/settings/mfa-form')),
+  component: lazy(() => import('@/pages/settings/mfa')),
+  beforeLoad: requireAuthMiddleware(({ context: { features } }) => {
+    if (!features.manageMfa) throw notFound();
+  }),
+});
+
+export const settingsMfaTotpRoute = createRoute({
+  getParentRoute: () => instanceLayouts.settings,
+  path: '/settings/mfa/totp',
+  component: lazy(() => import('@/pages/settings/totp-form')),
+  beforeLoad: requireAuthMiddleware(({ context: { features } }) => {
+    if (!features.manageMfa) throw notFound();
+  }),
+});
+
+export const settingsMfaWebauthnRoute = createRoute({
+  getParentRoute: () => instanceLayouts.settings,
+  path: '/settings/mfa/webauthn',
+  component: lazy(() => import('@/pages/settings/webauthn-form')),
   beforeLoad: requireAuthMiddleware(({ context: { features } }) => {
     if (!features.manageMfa) throw notFound();
   }),
@@ -1873,6 +1891,8 @@ const routeTree = rootRoute.addChildren([
     settingsPasswordRoute,
     settingsAccountRoute,
     settingsMfaRoute,
+    settingsMfaTotpRoute,
+    settingsMfaWebauthnRoute,
     settingsTokensRoute,
     settingsInteractionPoliciesRoute,
     settingsPrivacyRoute,

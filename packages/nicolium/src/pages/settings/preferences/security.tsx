@@ -16,7 +16,7 @@ const SecurityPreferences: React.FC = () => {
   const { data: mfa } = useMfaConfig();
   const features = useFeatures();
 
-  const isMfaEnabled = mfa?.settings.totp;
+  const isMfaEnabled = mfa?.settings.totp || mfa?.settings.webauthn;
 
   return (
     <Column label={intl.formatMessage(messages.heading)}>

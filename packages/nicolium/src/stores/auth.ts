@@ -167,6 +167,7 @@ interface AuthActions {
 
   logIn: (username: string, password: string) => Promise<Token>;
   verifyOtp: (code: string, mfa_token: string) => Promise<Token>;
+  verifyWebauthn: (credential: unknown, mfa_token: string) => Promise<Token>;
   verifyCredentials: (token: string, accountUrl?: string) => Promise<CredentialAccount>;
   fetchMe: () => Promise<CredentialAccount | undefined>;
   logOut: () => Promise<void>;
@@ -813,7 +814,10 @@ const useAuthStore = create<AuthStore>()(
         },
 
         verifyOtp: async (code, mfaToken) => {
-          const { app, defaultClient: client } = get();
+          const { app, clients, defaultClient, guestUrl } = get();
+
+          console.log(guestUrl);
+          const client = (guestUrl && clients[guestUrl]) || defaultClient;
 
           const token = await client.oauth.mfaChallenge({
             client_id: app?.client_id!,
@@ -824,12 +828,40 @@ const useAuthStore = create<AuthStore>()(
             scope: getScopes(),
           });
 
-          authLoggedIn(token, app);
+          if (guestUrl) {
+            addToken(token, app);
+          } else {
+            authLoggedIn(token, app);
+          }
+          return token;
+        },
+
+        verifyWebauthn: async (credential, mfaToken) => {
+          const { app, clients, defaultClient, guestUrl } = get();
+
+          console.log(guestUrl);
+          const client = (guestUrl && clients[guestUrl]) || defaultClient;
+
+          const token = await client.oauth.mfaChallenge({
+            client_id: app?.client_id!,
+            client_secret: app?.client_secret!,
+            mfa_token: mfaToken,
+            credential,
+            challenge_type: 'webauthn',
+            scope: getScopes(),
+          });
+
+          if (guestUrl) {
+            addToken(token, app);
+          } else {
+            authLoggedIn(token, app);
+          }
           return token;
         },
 
         verifyCredentials: async (token, accountUrl) => {
-          const baseURL = parseBaseURL(accountUrl) || BuildConfig.BACKEND_URL;
+          const { guestUrl } = get();
+          const baseURL = parseBaseURL(accountUrl) || guestUrl || BuildConfig.BACKEND_URL;
           const client = new PlApiClient(baseURL, token);
 
           const instanceData = await client.instance.getInstance();

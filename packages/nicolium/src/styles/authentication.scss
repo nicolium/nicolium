@@ -66,6 +66,17 @@
   }
 }
 
+.otp-auth-form {
+  &__webauthn-actions {
+    margin-top: 1rem;
+    justify-content: center;
+  }
+
+  .form__actions button[type='button'] {
+    @include mixins.button($theme: secondary);
+  }
+}
+
 .registration-form {
   &__fields {
     display: flex;

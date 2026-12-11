@@ -11,10 +11,10 @@ import EnableOtpForm from './components/enable-otp-form';
 import OtpConfirmForm from './components/otp-confirm-form';
 
 const messages = defineMessages({
-  heading: { id: 'column.mfa', defaultMessage: 'Multi-factor authentication' },
+  heading: { id: 'column.mfa.totp', defaultMessage: 'One-time password authentication' },
 });
 
-const MfaForm: React.FC = () => {
+const TotpForm: React.FC = () => {
   const intl = useIntl();
   const features = useFeatures();
   const [displayOtpForm, setDisplayOtpForm] = useState<boolean>(false);
@@ -30,21 +30,25 @@ const MfaForm: React.FC = () => {
 
   return (
     <Column label={intl.formatMessage(messages.heading)}>
-      {mfa.settings.totp ? (
-        <DisableOtpForm />
-      ) : (
-        <div className='mfa-setup'>
-          {features.manageMfaBackupCodes && (
-            <EnableOtpForm
-              displayOtpForm={displayOtpForm}
-              handleSetupProceedClick={handleSetupProceedClick}
-            />
-          )}
-          {(displayOtpForm || !features.manageMfaBackupCodes) && <OtpConfirmForm />}
-        </div>
-      )}
+      <div className='mfa-setup'>
+        {mfa.settings.totp ? (
+          <DisableOtpForm />
+        ) : (
+          <>
+            {features.manageMfaBackupCodes && (
+              <EnableOtpForm
+                displayOtpForm={displayOtpForm || mfa.settings.enabled}
+                handleSetupProceedClick={handleSetupProceedClick}
+              />
+            )}
+            {(displayOtpForm || mfa.settings.enabled || !features.manageMfaBackupCodes) && (
+              <OtpConfirmForm />
+            )}
+          </>
+        )}
+      </div>
     </Column>
   );
 };
 
-export { MfaForm as default };
+export { TotpForm as default };

@@ -16,6 +16,7 @@ import OtpAuthForm from '../../components/auth/otp-auth-form';
 import ConsumersList from './components/consumers-list';
 
 import type { NicoliumResponse } from '@/api';
+import type { PublicKeyCredentialRequestOptionsJSON } from '@simplewebauthn/browser';
 
 const LoginPage: React.FC = () => {
   const { closeModal } = useModalsActions();
@@ -28,8 +29,11 @@ const LoginPage: React.FC = () => {
   const token = new URLSearchParams(window.location.search).get('token');
 
   const [isLoading, setIsLoading] = useState(false);
-  const [mfaAuthNeeded, setMfaAuthNeeded] = useState(!!token);
+  const [mfaAuthNeeded, setMfaAuthNeeded] = useState<string | undefined>(
+    token ? 'totp' : undefined,
+  );
   const [mfaToken, setMfaToken] = useState(token ?? '');
+  const [webauthnOptions, setWebauthnOptions] = useState<PublicKeyCredentialRequestOptionsJSON>();
   const [shouldRedirect, setShouldRedirect] = useState(false);
 
   const getFormData = (form: HTMLFormElement) =>
@@ -54,8 +58,9 @@ const LoginPage: React.FC = () => {
       .catch((error: { response: NicoliumResponse }) => {
         const data: any = error.response?.json;
         if (data?.error === 'mfa_required') {
-          setMfaAuthNeeded(true);
+          setMfaAuthNeeded(data?.supported_challenge_types || 'totp');
           setMfaToken(data.mfa_token);
+          setWebauthnOptions(data.webauthn_options);
         }
         setIsLoading(false);
       });
@@ -70,7 +75,14 @@ const LoginPage: React.FC = () => {
     return <Navigate to={redirectUri} replace />;
   }
 
-  if (mfaAuthNeeded) return <OtpAuthForm mfa_token={mfaToken} />;
+  if (mfaAuthNeeded)
+    return (
+      <OtpAuthForm
+        mfaToken={mfaToken}
+        webauthnOptions={webauthnOptions}
+        supportedChallengeTypes={mfaAuthNeeded}
+      />
+    );
 
   return (
     <BigCard title={<FormattedMessage id='login_form.header' defaultMessage='Sign in' />}>

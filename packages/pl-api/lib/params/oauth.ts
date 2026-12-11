@@ -58,8 +58,9 @@ interface MfaChallengeParams {
   client_secret: string;
   /** access token to check second step of mfa */
   mfa_token: string;
-  challenge_type: 'totp' | 'recovery';
-  code: string;
+  challenge_type: 'totp' | 'recovery' | 'webauthn';
+  code?: string;
+  credential?: unknown;
   scope?: string;
 }
 

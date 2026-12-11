@@ -60,7 +60,7 @@ const useTimeline = (
   );
 
   const fetcherRef = useRef(fetcher);
-  
+
   useEffect(() => {
     fetcherRef.current = fetcher;
   }, [fetcher]);

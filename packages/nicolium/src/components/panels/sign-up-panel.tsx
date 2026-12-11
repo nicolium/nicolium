@@ -15,6 +15,7 @@ import { getRedirectUrl } from '@/utils/redirect';
 import { useIsStandalone } from '@/utils/state';
 
 import type { NicoliumResponse } from '@/api';
+import type { PublicKeyCredentialRequestOptionsJSON } from '@simplewebauthn/browser';
 
 const SignUpPanel: React.FC = () => {
   const instance = useInstance();
@@ -27,8 +28,11 @@ const SignUpPanel: React.FC = () => {
   const token = new URLSearchParams(window.location.search).get('token');
 
   const [isLoading, setIsLoading] = useState(false);
-  const [mfaAuthNeeded, setMfaAuthNeeded] = useState(!!token);
+  const [mfaAuthNeeded, setMfaAuthNeeded] = useState<string | undefined>(
+    token ? 'totp' : undefined,
+  );
   const [mfaToken, setMfaToken] = useState(token ?? '');
+  const [webauthnOptions, setWebauthnOptions] = useState<PublicKeyCredentialRequestOptionsJSON>();
   const [shouldRedirect, setShouldRedirect] = useState(false);
 
   const getFormData = (form: HTMLFormElement) =>
@@ -54,8 +58,9 @@ const SignUpPanel: React.FC = () => {
       .catch((error: { response: NicoliumResponse }) => {
         const data: any = error.response?.json;
         if (data?.error === 'mfa_required') {
-          setMfaAuthNeeded(true);
+          setMfaAuthNeeded(data?.supported_challenge_types || 'totp');
           setMfaToken(data.mfa_token);
+          setWebauthnOptions(data.webauthn_options);
         }
         setIsLoading(false);
       });
@@ -68,7 +73,15 @@ const SignUpPanel: React.FC = () => {
     return <Navigate to={redirectUri} />;
   }
 
-  if (mfaAuthNeeded) return <OtpAuthForm mfa_token={mfaToken} small />;
+  if (mfaAuthNeeded)
+    return (
+      <OtpAuthForm
+        mfaToken={mfaToken}
+        webauthnOptions={webauthnOptions}
+        supportedChallengeTypes={mfaAuthNeeded}
+        small
+      />
+    );
 
   if (me) return null;
 

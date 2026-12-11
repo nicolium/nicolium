@@ -1430,6 +1430,15 @@ const getFeatures = (instance: Instance) => {
     manageMfaRequiresPassword: any([v.software === AKKOMA, v.software === PLEROMA]),
 
     /**
+     * Can use passkeys as second authentication factor.
+     * @see GET /api/pleroma/accounts/mfa/setup/webauthn
+     * @see POST /api/pleroma/accounts/mfa/confirm/webauthn
+     * @see GET /api/pleroma/accounts/mfa/webauthn/credentials
+     * @see DELETE /api/pleroma/accounts/mfa/webauthn/credentials/:id
+     */
+    manageMfaWebauthn: instance.api_versions['webauthn.pleroma.pl-api'] >= 1,
+
+    /**
      * Can perform moderation actions with account and reports.
      * @see {@link https://docs.joinmastodon.org/methods/admin/}
      * @see GET /api/v1/admin/reports

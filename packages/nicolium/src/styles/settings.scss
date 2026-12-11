@@ -1044,7 +1044,8 @@
   }
 }
 
-.disable-otp-form {
+.disable-otp-form,
+.webauthn-form {
   &__header {
     display: flex;
     flex-direction: column;
@@ -1057,11 +1058,19 @@
   &__description {
     @include mixins.text($theme: muted);
   }
+}
 
-  &__actions {
-    button {
-      @include mixins.button($theme: danger);
-    }
+.disable-otp-form__actions button {
+  @include mixins.button($theme: danger);
+}
+
+.webauthn-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__actions button {
+    @include mixins.button($theme: primary);
   }
 }
 
