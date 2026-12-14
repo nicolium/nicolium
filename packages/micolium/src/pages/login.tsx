@@ -64,6 +64,11 @@ const messages = defineMessages({
     id: 'auth.invalid_credentials',
     defaultMessage: 'Wrong username or password',
   },
+  unsupportedGrantType: {
+    id: 'auth.unsupported_grant_type',
+    defaultMessage:
+      'Your second authentication factor is not supported by the app. Log in using browser auth.',
+  },
   invalidAccessToken: {
     id: 'auth.invalid_access_token',
     defaultMessage: 'Wrong access token.',
@@ -306,7 +311,7 @@ const CredentialsScreen = ({
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = React.useState(false);
-  const [error, setError] = React.useState(false);
+  const [error, setError] = React.useState<boolean | 'unsupported_grant_type'>(false);
   const [shouldForceAuthCodeFlow, setShouldForceAuthCodeFlow] = React.useState(false);
 
   const canSubmit = username.trim() && password.trim();
@@ -325,7 +330,15 @@ const CredentialsScreen = ({
     } catch (e: any) {
       const data = e?.response?.json;
       if (data?.error === 'mfa_required') {
-        navigation.navigate('otp', { mfaToken: data.mfa_token });
+        if (
+          !data?.supported_challenge_types ||
+          (data?.supported_challenge_types &&
+            !data.supported_challenge_types.split(',').includes('totp'))
+        ) {
+          navigation.navigate('otp', { mfaToken: data.mfa_token });
+        } else {
+          setError('unsupported_grant_type');
+        }
       } else {
         setError(true);
       }
@@ -393,8 +406,14 @@ const CredentialsScreen = ({
         secureTextEntry
         returnKeyType='done'
         onSubmitEditing={submit}
-        error={error}
-        supportingText={error ? intl.formatMessage(messages.invalidCredentials) : undefined}
+        error={!!error}
+        supportingText={
+          error === 'unsupported_grant_type'
+            ? intl.formatMessage(messages.unsupportedGrantType)
+            : error
+              ? intl.formatMessage(messages.invalidCredentials)
+              : undefined
+        }
         variant='outlined'
         autoCapitalize='none'
       />
