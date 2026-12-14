@@ -816,7 +816,6 @@ const useAuthStore = create<AuthStore>()(
         verifyOtp: async (code, mfaToken) => {
           const { app, clients, defaultClient, guestUrl } = get();
 
-          console.log(guestUrl);
           const client = (guestUrl && clients[guestUrl]) || defaultClient;
 
           const token = await client.oauth.mfaChallenge({
@@ -839,7 +838,6 @@ const useAuthStore = create<AuthStore>()(
         verifyWebauthn: async (credential, mfaToken) => {
           const { app, clients, defaultClient, guestUrl } = get();
 
-          console.log(guestUrl);
           const client = (guestUrl && clients[guestUrl]) || defaultClient;
 
           const token = await client.oauth.mfaChallenge({

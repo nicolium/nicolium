@@ -338,7 +338,7 @@ const StatusContent: React.FC<IStatusContent> = React.memo(
     ]);
 
     useLayoutEffect(() => {
-      if (!translationContent) {
+      if (!translationContent || !contentNode.current || !translationNode.current) {
         setIsTranslationEqual(false);
         return;
       }
@@ -346,10 +346,10 @@ const StatusContent: React.FC<IStatusContent> = React.memo(
       const normalizeText = (value?: string) => value?.trim().replace(/\s+/g, ' ') ?? '';
 
       setIsTranslationEqual(
-        normalizeText(contentNode.current?.innerText) ===
-          normalizeText(translationNode.current?.innerText),
+        normalizeText(contentNode.current?.textContent) ===
+          normalizeText(translationNode.current?.textContent),
       );
-    }, [parsedContent, parsedTranslationContent, translationContent]);
+    }, [parsedContent, parsedTranslationContent, spoilerExpanded]);
 
     useLayoutEffect(() => {
       if (!contentNode.current) return;

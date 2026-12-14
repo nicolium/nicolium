@@ -49,8 +49,7 @@ const WebauthnForm: React.FC = () => {
           setName('');
           setPassword('');
         },
-        onError: (error) => {
-          console.log(error);
+        onError: () => {
           toast.error(messages.addFail);
         },
       },
