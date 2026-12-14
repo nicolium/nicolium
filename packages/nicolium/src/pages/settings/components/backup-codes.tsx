@@ -9,7 +9,11 @@ const messages = defineMessages({
   codesFail: { id: 'security.codes.fail', defaultMessage: 'Failed to fetch backup codes' },
 });
 
-const BackupCodes = () => {
+interface IBackupCodes {
+  type: 'totp' | 'webauthn';
+}
+
+const BackupCodes: React.FC<IBackupCodes> = ({ type }) => {
   const client = useClient();
 
   const [backupCodes, setBackupCodes] = useState<Array<string>>([]);
@@ -28,10 +32,17 @@ const BackupCodes = () => {
   return (
     <>
       <p className='enable-otp-form__warning'>
-        <FormattedMessage
-          id='mfa.setup_warning'
-          defaultMessage='Write these codes down or save them somewhere secure - otherwise you won’t see them again. If you lose access to your 2FA app and recovery codes you’ll be locked out of your account.'
-        />
+        {type === 'totp' ? (
+          <FormattedMessage
+            id='mfa.setup_warning'
+            defaultMessage='Write these codes down or save them somewhere secure - otherwise you won’t see them again. If you lose access to your 2FA app and recovery codes you’ll be locked out of your account.'
+          />
+        ) : (
+          <FormattedMessage
+            id='mfa.setup_warning.webauthn'
+            defaultMessage='Write these codes down or save them somewhere secure - otherwise you won’t see them again. If you lose access to your passkey you’ll be locked out of your account.'
+          />
+        )}
       </p>
 
       <div className='enable-otp-form__codes-box'>

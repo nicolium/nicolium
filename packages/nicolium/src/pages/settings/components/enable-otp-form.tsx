@@ -9,14 +9,19 @@ import { BackupCodes } from './backup-codes';
 interface IEnableOtpForm {
   displayOtpForm: boolean;
   handleSetupProceedClick: (event: React.MouseEvent) => void;
+  type: 'totp' | 'webauthn';
 }
 
-const EnableOtpForm: React.FC<IEnableOtpForm> = ({ displayOtpForm, handleSetupProceedClick }) => {
+const EnableOtpForm: React.FC<IEnableOtpForm> = ({
+  displayOtpForm,
+  handleSetupProceedClick,
+  type,
+}) => {
   const { data: mfa } = useMfaConfig();
 
   return (
     <div className='enable-otp-form'>
-      {!mfa?.settings.enabled && <BackupCodes />}
+      {!mfa?.settings.enabled && <BackupCodes type={type} />}
 
       {!displayOtpForm && (
         <div className='enable-otp-form__actions form__actions'>

@@ -2110,6 +2110,7 @@
   "mfa.otp_enabled.title": "OTP enabled",
   "mfa.setup_recoverycodes": "Recovery codes",
   "mfa.setup_warning": "Write these codes down or save them somewhere secure - otherwise you won’t see them again. If you lose access to your 2FA app and recovery codes you’ll be locked out of your account.",
+  "mfa.setup_warning.webauthn": "Write these codes down or save them somewhere secure - otherwise you won’t see them again. If you lose access to your passkey you’ll be locked out of your account.",
   "mfa.webauthn.add": "Add passkey",
   "mfa.webauthn.add.fail": "Failed to add passkey",
   "mfa.webauthn.add.success": "Passkey added",

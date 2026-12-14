@@ -92,9 +92,9 @@ const WebauthnForm: React.FC = () => {
   return (
     <Form className='webauthn-form' onSubmit={handleSubmit}>
       <div className='webauthn-form__header'>
-        <p className='webauthn-form__title'>
+        <h3 className='card-title'>
           <FormattedMessage id='mfa.webauthn.title' defaultMessage='Passkeys' />
-        </p>
+        </h3>
 
         <p className='webauthn-form__description'>
           <FormattedMessage

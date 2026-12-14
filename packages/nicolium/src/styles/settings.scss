@@ -1051,10 +1051,6 @@
     flex-direction: column;
   }
 
-  &__title {
-    @include mixins.text($weight: medium);
-  }
-
   &__description {
     @include mixins.text($theme: muted);
   }
@@ -1071,6 +1067,10 @@
 
   &__actions button {
     @include mixins.button($theme: primary);
+  }
+
+  &:not(:first-child) {
+    margin-top: 1rem;
   }
 }
 

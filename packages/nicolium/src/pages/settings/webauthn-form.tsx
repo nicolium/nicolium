@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useIntl, defineMessages } from 'react-intl';
 
 import ColumnLoading from '@/components/column-loading';
@@ -6,27 +6,41 @@ import Column from '@/components/ui/column';
 import { useFeatures } from '@/hooks/use-features';
 import { useMfaConfig } from '@/queries/security/use-mfa';
 
-import { BackupCodes } from './components/backup-codes';
+import EnableOtpForm from './components/enable-otp-form';
 import WebauthnForm from './components/webauthn-form';
 
 const messages = defineMessages({
   heading: { id: 'column.mfa.webauthn', defaultMessage: 'Passkey authentication (WebAuthn)' },
 });
 
-const MfaForm: React.FC = () => {
+const WebauthnFormPage: React.FC = () => {
   const intl = useIntl();
   const features = useFeatures();
+  const [displayOtpForm, setDisplayOtpForm] = useState<boolean>(false);
 
   const { data: mfa } = useMfaConfig();
+
+  const handleSetupProceedClick = (event: React.MouseEvent) => {
+    event.preventDefault();
+    setDisplayOtpForm(true);
+  };
 
   if (!mfa) return <ColumnLoading />;
 
   return (
     <Column label={intl.formatMessage(messages.heading)}>
-      {!mfa.settings.enabled && !features.manageMfaBackupCodes && <BackupCodes />}
-      <WebauthnForm />
+      {!mfa.settings.enabled && features.manageMfaBackupCodes && (
+        <EnableOtpForm
+          displayOtpForm={displayOtpForm || mfa.settings.enabled}
+          handleSetupProceedClick={handleSetupProceedClick}
+          type='webauthn'
+        />
+      )}
+      {(displayOtpForm || mfa.settings.enabled || !features.manageMfaBackupCodes) && (
+        <WebauthnForm />
+      )}
     </Column>
   );
 };
 
-export { MfaForm as default };
+export { WebauthnFormPage as default };

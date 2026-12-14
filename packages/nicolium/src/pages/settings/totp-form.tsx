@@ -14,7 +14,7 @@ const messages = defineMessages({
   heading: { id: 'column.mfa.totp', defaultMessage: 'One-time password authentication' },
 });
 
-const TotpForm: React.FC = () => {
+const TotpFormPage: React.FC = () => {
   const intl = useIntl();
   const features = useFeatures();
   const [displayOtpForm, setDisplayOtpForm] = useState<boolean>(false);
@@ -39,6 +39,7 @@ const TotpForm: React.FC = () => {
               <EnableOtpForm
                 displayOtpForm={displayOtpForm || mfa.settings.enabled}
                 handleSetupProceedClick={handleSetupProceedClick}
+                type='totp'
               />
             )}
             {(displayOtpForm || mfa.settings.enabled || !features.manageMfaBackupCodes) && (
@@ -51,4 +52,4 @@ const TotpForm: React.FC = () => {
   );
 };
 
-export { TotpForm as default };
+export { TotpFormPage as default };
