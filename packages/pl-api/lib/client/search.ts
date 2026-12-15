@@ -19,12 +19,15 @@ const search = (client: PlApiBaseClient) => ({
 
     // A workaround for Pleroma/Akkoma getting into a loop of returning the same account/status when resolve === true.
     if (params && params.resolve && params.offset && params.offset > 0) {
+      let normalizedQuery = q.trim();
+      if (normalizedQuery[0] === '@') normalizedQuery = normalizedQuery.slice(1);
+
       const firstAccount = parsedSearch.accounts[0];
-      if (firstAccount && [firstAccount.url, firstAccount.acct].includes(q)) {
+      if (firstAccount && [firstAccount.url, firstAccount.acct].includes(normalizedQuery)) {
         parsedSearch.accounts = parsedSearch.accounts.slice(1);
       }
       const firstStatus = parsedSearch.statuses[0];
-      if (firstStatus && [firstStatus.uri, firstStatus.url].includes(q)) {
+      if (firstStatus && [firstStatus.uri, firstStatus.url].includes(normalizedQuery)) {
         parsedSearch.statuses = parsedSearch.statuses.slice(1);
       }
     }

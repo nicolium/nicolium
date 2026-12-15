@@ -42,7 +42,7 @@ const oauth = (client: PlApiBaseClient) => ({
           response: {
             json: {
               error: 'mfa_required',
-              supported_challenge_types: 'totp'
+              supported_challenge_types: 'totp',
             },
           },
         };
