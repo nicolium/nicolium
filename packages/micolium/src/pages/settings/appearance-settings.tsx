@@ -120,6 +120,7 @@ const AppearanceSettingsScreen = (_: NativeStackScreenProps<SettingsStackParams,
         label: intl.formatMessage(messages.minimizeTabBar),
         active: minimizeTabBar,
         onPress: () => update('appearance.minimizeTabBar', !minimizeTabBar),
+        disabled: !enableLiquidGlass,
       });
     }
 
