@@ -57,6 +57,7 @@ if (Platform.OS === 'ios') {
     const { openAccountSwitcher, openCompose } = useUiStoreActions();
     const { width } = useWindowDimensions();
     const tabBarLabels = useSetting('appearance.tabBarLabels');
+    const minimizeTabBar = useSetting('appearance.minimizeTabBar');
 
     return (
       <Tab.Navigator
@@ -67,7 +68,7 @@ if (Platform.OS === 'ios') {
           overrideScrollViewContentInsetAdjustmentBehavior: false,
           tabBarControllerMode: 'tabSidebar',
           tabBarSidebarPreferredPlacement: 'sidebar',
-          tabBarMinimizeBehavior: 'onScrollDown',
+          tabBarMinimizeBehavior: minimizeTabBar ? 'onScrollDown' : 'auto',
         }}
       >
         <Tab.Screen

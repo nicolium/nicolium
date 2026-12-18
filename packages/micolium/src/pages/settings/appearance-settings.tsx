@@ -44,6 +44,10 @@ const messages = defineMessages({
     id: 'preferences.fields.tab_bar_labels',
     defaultMessage: 'Display labels in the navigation bar',
   },
+  minimizeTabBar: {
+    id: 'preferences.fields.minimize_tab_bar',
+    defaultMessage: 'Collapse navigation bar when scrolling down',
+  },
 });
 const AppearanceSettingsScreen = (_: NativeStackScreenProps<SettingsStackParams, 'appearance'>) => {
   const intl = useIntl();
@@ -59,6 +63,7 @@ const AppearanceSettingsScreen = (_: NativeStackScreenProps<SettingsStackParams,
   const useHeartIconForFavourites = useSetting('appearance.useHeartIconForFavourites');
   const autoPlayGif = useSetting('appearance.autoPlayGif');
   const tabBarLabels = useSetting('appearance.tabBarLabels');
+  const minimizeTabBar = useSetting('appearance.minimizeTabBar');
 
   const listSections = React.useMemo(() => {
     const section: IListSections[number] = {
@@ -109,6 +114,15 @@ const AppearanceSettingsScreen = (_: NativeStackScreenProps<SettingsStackParams,
       onPress: () => update('appearance.tabBarLabels', !tabBarLabels),
     });
 
+    if (glassEffect) {
+      section.items.push({
+        type: 'toggle',
+        label: intl.formatMessage(messages.minimizeTabBar),
+        active: minimizeTabBar,
+        onPress: () => update('appearance.minimizeTabBar', !minimizeTabBar),
+      });
+    }
+
     return [
       section,
       {
@@ -137,6 +151,7 @@ const AppearanceSettingsScreen = (_: NativeStackScreenProps<SettingsStackParams,
     glassEffect,
     enableLiquidGlass,
     tabBarLabels,
+    minimizeTabBar,
     useHeartIconForFavourites,
     autoPlayGif,
     reducedMotion,

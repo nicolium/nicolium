@@ -74,6 +74,7 @@ const settingsSchema = v.object({
   'appearance.sourceColor': v.optional(v.string(), '#6750A4'),
   'appearance.tabBarLabels': v.optional(v.boolean(), true),
   'appearance.useHeartIconForFavourites': v.optional(v.boolean(), false),
+  'appearance.minimizeTabBar': v.optional(v.boolean(), true),
 
   'general.useInAppBrowser': v.optional(v.boolean(), false),
   'content.displayTargetHost': v.optional(v.boolean(), true),
