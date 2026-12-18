@@ -1,4 +1,5 @@
 import { Chip, Divider, Text, useTheme } from '@mkljczk/react-native-paper';
+import { useScrollToTop } from '@react-navigation/native';
 import { FlashList, type FlashListRef, type ListRenderItem } from '@shopify/flash-list';
 import { GlassView } from 'expo-glass-effect';
 import { ProhibitIcon } from 'phosphor-react-native/src/icons/Prohibit';
@@ -152,6 +153,7 @@ const Timeline: React.FC<ITimeline> = ({
   const { bottom: bottomInset } = useSafeAreaInsets();
   const autoloadMore = useSetting('timelines.autoloadMore');
   const flashListRef = useRef<FlashListRef<TimelineEntry>>(null);
+  useScrollToTop(flashListRef);
 
   const renderItem: ListRenderItem<TimelineEntry> = useCallback(
     ({ item, index }) =>

@@ -1,10 +1,5 @@
 import { NavigationBar, useTheme } from '@mkljczk/react-native-paper';
 import { type BottomTabBarProps, createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import {
-  CommonActions,
-  type NavigatorScreenParams,
-  type StaticScreenProps,
-} from '@react-navigation/native';
 import { BellSimpleIcon } from 'phosphor-react-native/src/icons/BellSimple';
 import { CaretUpDownIcon } from 'phosphor-react-native/src/icons/CaretUpDown';
 import { ChatsTeardropIcon } from 'phosphor-react-native/src/icons/ChatsTeardrop';
@@ -29,6 +24,7 @@ import { useSetting } from '@/stores/settings';
 import { useUiStoreActions } from '@/stores/ui';
 
 import type { TabsParams } from './router';
+import type { NavigatorScreenParams, StaticScreenProps } from '@react-navigation/native';
 
 const messages = defineMessages({
   home: { id: 'column.home', defaultMessage: 'Home' },
@@ -186,12 +182,9 @@ const TabBar = ({ navigation, state, descriptors }: BottomTabBarProps) => {
             },
           },
         });
-        if (!event.defaultPrevented) {
-          navigation.dispatch({
-            ...CommonActions.navigate(route.name, route.params),
-            target: state.key,
-          });
-        }
+
+        if (!isRepeatedPress && !event.defaultPrevented)
+          navigation.navigate(route.name, route.params);
       }}
       onTabLongPress={({ route }) => {
         if (route.name !== 'profile') return;
