@@ -67,6 +67,7 @@ if (Platform.OS === 'ios') {
           overrideScrollViewContentInsetAdjustmentBehavior: false,
           tabBarControllerMode: 'tabSidebar',
           tabBarSidebarPreferredPlacement: 'sidebar',
+          tabBarMinimizeBehavior: 'onScrollDown',
         }}
       >
         <Tab.Screen
