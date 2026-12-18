@@ -15,6 +15,7 @@
   "account.block_domain": "Hide everything from {domain}",
   "account.blocked": "Blocked",
   "account.copy.short": "Copy link",
+  "account.copy_handle": "Copy handle",
   "account.direct": "Direct message @{name}",
   "account.domain_blocked": "Domain hidden",
   "account.endorse": "Feature on profile",

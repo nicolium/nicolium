@@ -8,6 +8,7 @@ import {
   useTheme,
 } from '@mkljczk/react-native-paper';
 import { Link, useNavigation } from '@react-navigation/native';
+import * as Clipboard from 'expo-clipboard';
 import { GlassView } from 'expo-glass-effect';
 import { ArrowLineDownIcon } from 'phosphor-react-native/src/icons/ArrowLineDown';
 import { CaretDownIcon } from 'phosphor-react-native/src/icons/CaretDown';
@@ -115,6 +116,7 @@ const messages = defineMessages({
   hashtags: { id: 'account.tabs.hashtags', defaultMessage: 'Hashtags' },
   accounts: { id: 'account.tabs.accounts', defaultMessage: 'Accounts' },
   collections: { id: 'column.collections', defaultMessage: 'Collections' },
+  copyHandle: { id: 'account.copy_handle', defaultMessage: 'Copy handle' },
 });
 
 type ProfileTab = 'posts' | 'media' | 'hashtags' | 'accounts' | 'collections';
@@ -556,9 +558,36 @@ const Profile: React.FC<IProfile> = ({ id, ownAccount }) => {
                 <Text variant='titleMedium' numberOfLines={1}>
                   <Emojify text={account.display_name} emojis={account.emojis} />
                 </Text>
-                <Text variant='bodyMedium' numberOfLines={1} style={{ color: colors.outline }}>
-                  @{account.acct}
-                </Text>
+                <DropdownMenu
+                  trigger={
+                    <Pressable onPress={() => {}}>
+                      <Text
+                        variant='bodyMedium'
+                        numberOfLines={1}
+                        style={{ color: colors.outline }}
+                      >
+                        @{account.acct}
+                      </Text>
+                    </Pressable>
+                  }
+                  items={[
+                    {
+                      key: 'section',
+                      type: 'section',
+                      label: `@${account.fqn}`,
+                      children: [
+                        {
+                          key: 'copy',
+                          type: 'button',
+                          label: intl.formatMessage(messages.copyHandle),
+                          appleIcon: 'document.on.clipboard',
+                          androidIcon: 'ph_copy',
+                          onPress: () => Clipboard.setStringAsync(`@${account.fqn}`),
+                        },
+                      ],
+                    },
+                  ]}
+                />
               </View>
               <StyledHtml
                 html={account.note}
