@@ -335,9 +335,9 @@ const CredentialsScreen = ({
           (data?.supported_challenge_types &&
             !data.supported_challenge_types.split(',').includes('totp'))
         ) {
-          navigation.navigate('otp', { mfaToken: data.mfa_token });
-        } else {
           setError('unsupported_grant_type');
+        } else {
+          navigation.navigate('otp', { mfaToken: data.mfa_token });
         }
       } else {
         setError(true);
