@@ -85,7 +85,7 @@ const instance = (client: PlApiBaseClient) => ({
    * @see {@link https://docs.joinmastodon.org/methods/instance/#domain_blocks}
    */
   getInstanceDomainBlocks: async () => {
-    const response = await client.request('/api/v1/instance/rules');
+    const response = await client.request('/api/v1/instance/domain_blocks');
 
     return v.parse(filteredArray(domainBlockSchema), response.json);
   },
