@@ -1309,9 +1309,9 @@ const getFeatures = (instance: Instance) => {
 
     /**
      * Can translate multiple statuses in a single request.
-     * @see POST /api/v1/pl/statuses/translate
+     * @see POST /api/v1/pleroma/statuses/translate
      */
-    lazyTranslations: instance.api_versions['translations.pl.pl-api'] >= 1,
+    lazyTranslations: instance.api_versions['bulk_translations.pleroma.pl-api'] >= 1,
 
     /**
      * Can create, view, and manage lists.

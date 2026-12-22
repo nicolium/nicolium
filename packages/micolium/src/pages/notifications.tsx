@@ -343,6 +343,8 @@ const NotificationsList: React.FC<INotificationsList> = ({ tab }) => {
   return (
     <FlashList
       ref={ref}
+      contentContainerStyle={{ paddingBottom: bottomInset }}
+      scrollIndicatorInsets={{ bottom: bottomInset }}
       data={query.data}
       renderItem={({ item }) => (
         <Notification
@@ -382,8 +384,6 @@ const NotificationsList: React.FC<INotificationsList> = ({ tab }) => {
         ) : null
       }
       ListFooterComponent={<LoadMore query={query} />}
-      contentContainerStyle={{ paddingBottom: bottomInset }}
-      scrollIndicatorInsets={{ bottom: bottomInset }}
     />
   );
 };

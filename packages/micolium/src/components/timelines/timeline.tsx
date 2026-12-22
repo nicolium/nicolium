@@ -210,6 +210,8 @@ const Timeline: React.FC<ITimeline> = ({
           flashListRef.current = ref;
           if (props.ref) props.ref.current = ref;
         }}
+        contentContainerStyle={{ paddingBottom: bottomInset }}
+        scrollIndicatorInsets={{ bottom: bottomInset }}
         data={data}
         keyExtractor={(item, index) =>
           item.type === 'gap'
@@ -253,8 +255,6 @@ const Timeline: React.FC<ITimeline> = ({
         ListFooterComponent={<LoadMore query={query} />}
         ListHeaderComponent={header}
         onScroll={onScroll}
-        contentContainerStyle={{ paddingBottom: bottomInset }}
-        scrollIndicatorInsets={{ bottom: bottomInset }}
         getItemType={(item) => item.type}
         maintainVisibleContentPosition={{ disabled: Platform.OS === 'android' ? true : undefined }}
         // style={{ paddingTop: topInset + 48 }}

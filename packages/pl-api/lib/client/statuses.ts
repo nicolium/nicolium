@@ -183,9 +183,9 @@ const statuses = (client: PlApiBaseClient) => {
      * Requires features{@link Features.lazyTranslations}.
      */
     translateStatuses: async (statusIds: Array<string>, lang: string) => {
-      const response = await client.request('/api/v1/pl/statuses/translate', {
+      const response = await client.request('/api/v1/pleroma/statuses/translate', {
         method: 'POST',
-        body: { ids: statusIds, lang },
+        body: { ids: statusIds, target_language: lang },
       });
 
       return v.parse(filteredArray(translationSchema), response.json);
