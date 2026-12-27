@@ -34,8 +34,10 @@ import {
 } from '@/entities';
 import { filteredArray } from '@/entities/utils';
 import { AKKOMA, GOTOSOCIAL, ICESHRIMP_NET, MITRA, PLEROMA } from '@/features';
+import { getLinks } from '@/request';
 import { PaginatedResponse } from '@/responses';
 
+import type { statuses } from './statuses';
 import type { PlApiBaseClient } from '@/client-base';
 import type {
   AdminAccount,
@@ -99,6 +101,7 @@ import type {
   AdminEmailInviteParams,
 } from '@/params/admin';
 import type { EditStatusParams } from '@/params/statuses';
+import type { Response as PlApiResponse } from '@/request';
 import type { EmptyObject } from '@/utils/types';
 
 interface SimplePolicyConfig {
@@ -202,6 +205,61 @@ const paginatedPleromaStatuses = async (
   );
 };
 
+const paginatedIceshrimpReports = async (
+  client: PlApiBaseClient & { statuses: ReturnType<typeof statuses> },
+  params?: AdminGetReportsParams,
+) => {
+  const processResponse = async (
+    response: PlApiResponse<any>,
+  ): Promise<PaginatedResponse<AdminReport, true>> => {
+    const { prev: prevLink, next: nextLink } = getLinks(response);
+
+    return new PaginatedResponse(
+      v.parse(
+        filteredArray(adminReportSchema),
+        await processIceshrimpReports(client, response.json),
+      ),
+      {
+        previous: getMore(prevLink),
+        next: getMore(nextLink),
+        partial: response.status === 206,
+      },
+    );
+  };
+
+  const getMore = (input: string | null) =>
+    input ? () => client.request(input).then(processResponse) : null;
+
+  const response = await client.request('/api/iceshrimp/moderation/reports', { params });
+
+  return processResponse(response);
+};
+
+const processIceshrimpReports = async (
+  client: PlApiBaseClient & { statuses: ReturnType<typeof statuses> },
+  reports: Array<any>,
+) => {
+  const statusIds = new Set<string>();
+
+  for (const report of reports) {
+    if (report.notes?.length) {
+      report.notes.forEach(({ id }: { id: string }) => statusIds.add(id));
+    }
+  }
+
+  if (!statusIds.size) return reports;
+
+  const statuses = await client.statuses.getStatuses(Array.from(statusIds));
+
+  return reports.map((report) => ({
+    ...report,
+    notes:
+      report.notes
+        ?.map((note: any) => statuses.find((status) => status.id === note.id))
+        .filter(Boolean) || [],
+  }));
+};
+
 const updateSimplePolicy = (
   simplePolicy: SimplePolicyConfig,
   domain: string,
@@ -232,7 +290,7 @@ const updateSimplePolicy = (
   }
 };
 
-const admin = (client: PlApiBaseClient) => {
+const admin = (client: PlApiBaseClient & { statuses: ReturnType<typeof statuses> }) => {
   const category = {
     /** Perform moderation actions with accounts. */
     accounts: {
@@ -1057,11 +1115,7 @@ const admin = (client: PlApiBaseClient) => {
           return client.paginatedGet('/api/v1/admin/reports', { params }, adminReportSchema);
         } else if (client.features.version.software === ICESHRIMP_NET) {
           await client.getIceshrimpAccessToken();
-          return client.paginatedGet(
-            '/api/iceshrimp/moderation/reports',
-            { params },
-            adminReportSchema,
-          );
+          return paginatedIceshrimpReports(client, params);
         }
 
         return paginatedPleromaReports(client, {
@@ -1081,6 +1135,7 @@ const admin = (client: PlApiBaseClient) => {
         } else if (client.features.version.software === ICESHRIMP_NET) {
           await client.getIceshrimpAccessToken();
           response = await client.request(`/api/iceshrimp/moderation/reports/${reportId}`);
+          response.json = (await processIceshrimpReports(client, [response.json]))[0];
         } else {
           response = await client.request(`/api/v1/pleroma/admin/reports/${reportId}`);
         }
