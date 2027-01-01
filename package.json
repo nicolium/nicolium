@@ -27,7 +27,7 @@
     "undici": "7.29.0",
     "yaml@2": "^2.9.0"
   },
-  "packageManager": "pnpm@11.17.0",
+  "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=22"
   }
