@@ -22,40 +22,48 @@ const ComposeReplyIndicator: React.FC<ICompose> = ({ composeId }) => {
 
   return (
     <Card mode='outlined' contentStyle={{ paddingHorizontal: 0, paddingVertical: 0 }}>
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: 8,
-          paddingHorizontal: 16,
-          paddingTop: 8,
-          paddingBottom: 4,
-        }}
-      >
-        <Icon source={iconHelper(ArrowBendUpLeftIcon)} size={20} />
-        <Text style={{ flex: 1 }}>
-          <FormattedMessage
-            id='compose.reply_indicator'
-            defaultMessage='Reply to @{acct}'
-            values={{ acct: status.account.acct }}
+      <Card.Content>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 8,
+            paddingHorizontal: 16,
+            paddingTop: 8,
+            paddingBottom: 4,
+          }}
+        >
+          <Icon source={iconHelper(ArrowBendUpLeftIcon)} size={20} />
+          <Text style={{ flex: 1 }}>
+            <FormattedMessage
+              id='compose.reply_indicator'
+              defaultMessage='Reply to @{acct}'
+              values={{ acct: status.account.acct }}
+            />
+          </Text>
+          {!editedId && (
+            <IconButton
+              icon={iconHelper(XIcon)}
+              style={{ margin: 0, marginRight: -8 }}
+              onPress={() =>
+                updateCompose(composeId, (draft) => {
+                  draft.inReplyToId = null;
+                })
+              }
+              iconSize={20}
+            />
+          )}
+        </View>
+        <View pointerEvents='none'>
+          <Status
+            id={inReplyToId!}
+            compact
+            withActions={false}
+            textOnly
+            style={{ paddingTop: 0 }}
           />
-        </Text>
-        {!editedId && (
-          <IconButton
-            icon={iconHelper(XIcon)}
-            style={{ margin: 0, marginRight: -8 }}
-            onPress={() =>
-              updateCompose(composeId, (draft) => {
-                draft.inReplyToId = null;
-              })
-            }
-            iconSize={20}
-          />
-        )}
-      </View>
-      <View pointerEvents='none'>
-        <Status id={inReplyToId!} compact withActions={false} textOnly style={{ paddingTop: 0 }} />
-      </View>
+        </View>
+      </Card.Content>
     </Card>
   );
 };

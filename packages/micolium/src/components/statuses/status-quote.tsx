@@ -17,7 +17,10 @@ const StatusQuote: React.FC<IStatusQuote> = ({ id, ...props }) => {
   const { isPending, isError } = useStatus(id);
 
   return (
-    <Card mode='outlined' contentStyle={{ paddingHorizontal: 0, paddingVertical: 0 }}>
+    <Card
+      mode='outlined'
+      contentStyle={isPending || isError ? undefined : { paddingHorizontal: 0, paddingVertical: 0 }}
+    >
       {isPending ? (
         <ActivityIndicator style={{ margin: 8 }} />
       ) : isError ? (

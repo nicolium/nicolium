@@ -22,40 +22,42 @@ const ComposeQuoteIndicator: React.FC<ICompose> = ({ composeId }) => {
 
   return (
     <Card mode='outlined' contentStyle={{ paddingHorizontal: 0, paddingVertical: 0 }}>
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: 8,
-          paddingHorizontal: 16,
-          paddingTop: 8,
-          paddingBottom: 4,
-        }}
-      >
-        <Icon source={iconHelper(QuotesIcon)} size={20} />
-        <Text style={{ flex: 1 }}>
-          <FormattedMessage
-            id='compose.quote_indicator'
-            defaultMessage='Quoting @{acct}'
-            values={{ acct: status.account.acct }}
-          />
-        </Text>
-        {!editedId && (
-          <IconButton
-            icon={iconHelper(XIcon)}
-            style={{ margin: 0, marginRight: -8 }}
-            onPress={() =>
-              updateCompose(composeId, (draft) => {
-                draft.quoteId = null;
-              })
-            }
-            iconSize={20}
-          />
-        )}
-      </View>
-      <View pointerEvents='none'>
-        <Status id={quoteId!} compact withActions={false} textOnly style={{ paddingTop: 0 }} />
-      </View>
+      <Card.Content>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 8,
+            paddingHorizontal: 16,
+            paddingTop: 8,
+            paddingBottom: 4,
+          }}
+        >
+          <Icon source={iconHelper(QuotesIcon)} size={20} />
+          <Text style={{ flex: 1 }}>
+            <FormattedMessage
+              id='compose.quote_indicator'
+              defaultMessage='Quoting @{acct}'
+              values={{ acct: status.account.acct }}
+            />
+          </Text>
+          {!editedId && (
+            <IconButton
+              icon={iconHelper(XIcon)}
+              style={{ margin: 0, marginRight: -8 }}
+              onPress={() =>
+                updateCompose(composeId, (draft) => {
+                  draft.quoteId = null;
+                })
+              }
+              iconSize={20}
+            />
+          )}
+        </View>
+        <View pointerEvents='none'>
+          <Status id={quoteId!} compact withActions={false} textOnly style={{ paddingTop: 0 }} />
+        </View>
+      </Card.Content>
     </Card>
   );
 };
