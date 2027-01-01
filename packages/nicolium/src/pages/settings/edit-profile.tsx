@@ -992,6 +992,7 @@ const EditProfilePage: React.FC = () => {
             component={ProfileField}
             maxItems={maxFields}
             draggable
+            showHandle
           />
         )}
 

@@ -1138,17 +1138,24 @@
 .profile-form {
   &__profile-field {
     display: flex;
+    flex-direction: column;
     flex-grow: 1;
     gap: 0.5rem;
 
-    &__name {
+    &__name, &__value {
       flex-grow: 1;
-      width: 40%;
     }
 
-    &__value {
-      flex-grow: 1;
-      width: 60%;
+    @media (min-width: variables.$breakpoint-sm) {
+      flex-direction: row;
+
+      &__name {
+        width: 40%;
+      }
+
+      &__value {
+        width: 60%;
+      }
     }
   }
 

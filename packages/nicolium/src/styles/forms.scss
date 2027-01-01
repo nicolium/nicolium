@@ -965,6 +965,10 @@ p.form-group__hint {
       opacity: 0.45;
     }
 
+    &__handle {
+      color: var(--color-gray-600);
+    }
+
     &__remove {
       color: var(--color-gray-600);
       background: transparent;

@@ -1,8 +1,10 @@
+import iconDotsSixVertical from '@phosphor-icons/core/regular/dots-six-vertical.svg';
 import iconX from '@phosphor-icons/core/regular/x.svg';
 import clsx from 'clsx';
 import React, { useState } from 'react';
 import { useIntl, defineMessages, FormattedMessage } from 'react-intl';
 
+import Icon from './icon';
 import IconButton from './icon-button';
 
 const messages = defineMessages({
@@ -47,6 +49,7 @@ interface IStreamfield<T> {
   externalDragItem?: IExternalDragItem<T> | null;
   onDropItem?: (value: T, index: number) => void;
   showEmptyDropTarget?: boolean;
+  showHandle?: boolean;
   className?: string;
 }
 
@@ -66,6 +69,7 @@ const Streamfield = <T,>({
   externalDragItem,
   onDropItem,
   showEmptyDropTarget,
+  showHandle,
   className,
 }: IStreamfield<T>) => {
   const intl = useIntl();
@@ -213,6 +217,13 @@ const Streamfield = <T,>({
                   onDragOver={handleItemDragOver(i)}
                   onDragEnd={handleDragEnd}
                 >
+                  {draggable && showHandle && (
+                    <Icon
+                      className='streamfield__item__handle'
+                      src={iconDotsSixVertical}
+                      aria-hidden
+                    />
+                  )}
                   <Component index={i} onChange={handleChange(i)} value={value} autoFocus={i > 0} />
                   {values.length > minItems && onRemoveItem && (
                     <IconButton

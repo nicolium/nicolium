@@ -454,6 +454,7 @@ const FrontendConfigEditor: React.FC = () => {
             onAddItem={addStreamItem(['promoPanel', 'items'], promoPanelItemSchema)}
             onRemoveItem={deleteStreamItem(['promoPanel', 'items'])}
             draggable
+            showHandle
           />
 
           <Streamfield
@@ -475,6 +476,7 @@ const FrontendConfigEditor: React.FC = () => {
             onAddItem={addStreamItem(['navlinks', 'homeFooter'], footerItemSchema)}
             onRemoveItem={deleteStreamItem(['navlinks', 'homeFooter'])}
             draggable
+            showHandle
           />
 
           <FormGroup
@@ -570,6 +572,7 @@ const FrontendConfigEditor: React.FC = () => {
             onAddItem={addStreamItem(['cryptoAddresses'], cryptoAddressSchema)}
             onRemoveItem={deleteStreamItem(['cryptoAddresses'])}
             draggable
+            showHandle
           />
 
           <FormGroup
