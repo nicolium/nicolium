@@ -70,6 +70,8 @@ const Streamfield = <T,>({
 }: IStreamfield<T>) => {
   const intl = useIntl();
 
+  draggable = draggable && (values.length > 1 || showEmptyDropTarget);
+
   const [draggedItem, setDraggedItem] = useState<{ index: number; height: number } | null>(null);
   const [dropTargetIndex, setDropTargetIndex] = useState<number | null>(null);
 
