@@ -4,8 +4,8 @@ import { useCurrentAccount } from '@/contexts/current-account-context';
 import { selectAccount } from '@/queries/accounts/selectors';
 import { queryClient } from '@/queries/client';
 import { queryKeys, scopedQueryKey } from '@/queries/keys';
-// import { useContextStore } from '@/stores/contexts';
 import { normalizeStatus } from '@/queries/statuses/normalize';
+import { useContextStore } from '@/stores/contexts';
 
 import type {
   Account as BaseAccount,
@@ -101,7 +101,7 @@ const importEntities = (
 
   if (entities.statuses?.length === 1 && entities.statuses[0] && options.idempotencyKey) {
     const status = entities.statuses[0];
-    // useContextStore.getState().actions.importStatus(status, options.idempotencyKey);
+    useContextStore.getState().actions.importStatus(status, options.idempotencyKey);
     const oldStatus = queryClient.getQueryData(
       scopedQueryKey(queryKeys.statuses.show(status.id), scopeUrl),
     );
@@ -154,8 +154,8 @@ const importEntities = (
         );
       }
     }
-    // if (!isEmpty(statuses))
-    //   useContextStore.getState().actions.importStatuses(Object.values(statuses));
+    if (!isEmpty(statuses))
+      useContextStore.getState().actions.importStatuses(Object.values(statuses));
 
     if (!isEmpty(statuses)) {
       for (const status of Object.values(statuses)) {
