@@ -42,6 +42,7 @@ import { StyledHtml } from '@/components/ui/styled-html';
 import { useFeatures } from '@/contexts/current-account-context';
 import { useEnableLiquidGlass } from '@/hooks/use-enable-liquid-glass';
 import { useAccount } from '@/queries/accounts/use-account';
+import { useCredentialAccountId } from '@/queries/accounts/use-account-credentials';
 import {
   useAccountCollections,
   useCollectionsFeaturingAccount,
@@ -225,16 +226,15 @@ const FollowRequestedChip: React.FC<IFollowRequestedChip> = ({ account }) => {
 
 interface IProfile {
   id: string;
-  ownAccount?: boolean;
 }
 
-const Profile: React.FC<IProfile> = ({ id, ownAccount }) => {
+const Profile: React.FC<IProfile> = ({ id }) => {
   const intl = useIntl();
   const { colors } = useTheme();
   const colorScheme = useColorScheme();
   const blackTheme = useSetting('appearance.black');
   const { top: topInset } = useSafeAreaInsets();
-  const { data: account } = useAccount(id, !ownAccount);
+  const { data: account } = useAccount(id);
   const navigation = useNavigation();
   const profileInfoNode = React.useRef<React.ComponentRef<typeof View>>(null);
   const previousScrollOffset = React.useRef<number>(0);
@@ -242,6 +242,9 @@ const Profile: React.FC<IProfile> = ({ id, ownAccount }) => {
   const pinnedCount = React.useRef<number>(0);
   const glassEffect = useEnableLiquidGlass();
   const { openMediaViewer } = useUiStoreActions();
+  const { data: currentAccountId } = useCredentialAccountId();
+
+  const ownAccount = currentAccountId === id;
 
   const profileFilters = useSetting('timelines.profileFilters');
   const { update } = useSettingsActions();

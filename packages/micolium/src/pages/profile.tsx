@@ -15,7 +15,7 @@ const ProfileScreen = (_: NativeStackScreenProps<ProfileStackParams, 'view'>) =>
 
   if (!currentAccountId) return <LoadingIndicator />;
 
-  return <Profile id={currentAccountId} ownAccount />;
+  return <Profile id={currentAccountId} />;
 };
 
 const ProfileStack = createNativeStackNavigator<ProfileStackParams>();
