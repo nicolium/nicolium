@@ -234,6 +234,7 @@ overrides:
 
 patchedDependencies:
   '@bsky.app/expo-guess-language@0.2.8': d1a4f562ecb8e8ab974fd8b9c29f219deaab645fc9d2396645b306a6f5d019ca
+  '@expo/ui@59.0.6': 197aaf1021524eb44578caec99ba6e9b80071978e4da2ff05e31e7799b8dac99
   expo-drag-drop-content-view@0.9.2: 2c93be51429ed79b3a4d09826c828cf53c74f0511cce8df18efecf235b98bc84
 
 importers:
@@ -260,7 +261,7 @@ importers:
         version: 59.0.3(@expo/log-box@59.0.3)(expo@59.0.7)(react-dom@19.3.1(react@19.3.1))(react-native@0.89.1(@babel/core@7.29.13(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)
       '@expo/ui':
         specifier: ~59.0.6
-        version: 59.0.6(08a53c9db97ff10dcaef3aebb2c25058)
+        version: 59.0.6(patch_hash=197aaf1021524eb44578caec99ba6e9b80071978e4da2ff05e31e7799b8dac99)(08a53c9db97ff10dcaef3aebb2c25058)
       '@formatjs/intl-datetimeformat':
         specifier: ^8.0.3
         version: 8.0.3
@@ -11665,7 +11666,7 @@ snapshots:
 
   '@expo/sudo-prompt@9.3.2': {}
 
-  '@expo/ui@59.0.6(08a53c9db97ff10dcaef3aebb2c25058)':
+  '@expo/ui@59.0.6(patch_hash=197aaf1021524eb44578caec99ba6e9b80071978e4da2ff05e31e7799b8dac99)(08a53c9db97ff10dcaef3aebb2c25058)':
     dependencies:
       expo: 59.0.7(422ce440212dbdf351f09335734be076)
       react: 19.3.1

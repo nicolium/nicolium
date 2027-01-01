@@ -1,0 +1,19 @@
+diff --git a/ios/RNHostView.swift b/ios/RNHostView.swift
+index deacdb3b05b89f1d51390b56c56bf5cfd6ae7ec0..0be3b587879778cc6fa0e458d02f9aaf7d39054c 100644
+--- a/ios/RNHostView.swift
++++ b/ios/RNHostView.swift
+@@ -153,14 +153,7 @@ private struct PublishContentOriginModifier: ViewModifier {
+ 
+   // Relative to the `Host`'s UIKit view, which Yoga laid out, so a safe-area inset is included.
+   private func originInHost(_ proxy: GeometryProxy) -> CGPoint? {
+-    #if os(macOS)
+     return proxy.frame(in: .named(expoHostCoordinateSpace)).origin
+-    #else
+-    guard let hostView = hostingView?.view, let window = hostView.window else {
+-      return nil
+-    }
+-    return hostView.convert(proxy.frame(in: .global).origin, from: window)
+-    #endif
+   }
+ }
+ 
